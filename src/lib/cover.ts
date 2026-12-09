@@ -9,7 +9,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import satori from "satori";
 import sharp from "sharp";
-import type { CoverKey } from "./coverKey.ts";
+import { coverTitle, type CoverKey } from "./coverKey.ts";
 
 export type CoverLocale = "uz" | "ru" | "en";
 
@@ -85,7 +85,7 @@ export async function renderCover({ title, key }: CoverInput): Promise<Buffer> {
           "div",
           // Aniq kenglik SHART: usiz flex bola matn kengligiga cho'ziladi va o'ralmaydi.
           { display: "flex", width: icon ? TEXT_W_ICON : TEXT_W_FULL },
-          h("div", { display: "block", width: "100%", fontSize: 60, fontWeight: 700, lineHeight: 1.2, color: "#ffffff", lineClamp: 3 }, title),
+          h("div", { display: "block", width: "100%", fontSize: 48, fontWeight: 700, lineHeight: 1.2, color: "#ffffff", lineClamp: 4 }, coverTitle(title)),
         ),
         icon ? iconNode(icon, LIGHT_ART.has(key!)) : null,
       ]),

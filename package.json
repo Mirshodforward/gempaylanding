@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test src/lib/coverKey.test.ts",
+    "test": "node --test \"src/**/*.test.ts\"",
     "assets": "node scripts/build-assets.mjs",
     "fonts": "node scripts/fetch-fonts.mjs",
     "audit": "node scripts/audit.mjs",
@@ -20,10 +20,10 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "astro": "^5.18.0",
-    "satori": "^0.64.3"
+    "satori": "^0.64.3",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
-    "playwright-core": "^1.62.1",
-    "sharp": "^0.34.5"
+    "playwright-core": "^1.62.1"
   }
 }
