@@ -35,7 +35,6 @@ export type Copy = {
     close: string;
   };
   hero: {
-    badge: string;
     titleLead: string;
     titleAccent: string;
     titleTail: string;
@@ -44,41 +43,32 @@ export type Copy = {
     answer: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    payLabel: string;
-    stats: { value: string; label: string }[];
   };
   games: {
-    eyebrow: string;
     title: string;
-    lede: string;
-    popular: string;
     open: string;
     /** Kartochkadagi «UC to'ldirish» qolipi — `{unit}` almashtiriladi */
     topupOf: string;
     all: string;
   };
   how: {
-    eyebrow: string;
     title: string;
     lede: string;
     steps: { title: string; text: string }[];
     note: string;
   };
   why: {
-    eyebrow: string;
     title: string;
     lede: string;
     items: { icon: string; title: string; text: string }[];
   };
   trust: {
-    eyebrow: string;
     title: string;
     lede: string;
     points: string[];
     cta: string;
   };
   faq: {
-    eyebrow: string;
     title: string;
     lede: string;
     items: { q: string; a: string }[];
@@ -170,7 +160,6 @@ export type Copy = {
   blog: {
     title: string;
     lede: string;
-    readMore: string;
     minutes: string;
     updated: string;
     backToBlog: string;
@@ -200,64 +189,51 @@ const uz: Copy = {
     close: "Yopish",
   },
   hero: {
-    badge: "O'zbekiston uchun",
     titleLead: "O'yin hisobingizni",
     titleAccent: "so'mda",
     titleTail: "to'ldiring",
     lede:
-      "PUBG UC, Mobile Legends olmosi, Free Fire, CODM CP va yana 6 ta xizmat — " +
-      "UzCard, HUMO, Click yoki Uzum Bank bilan. Xorijiy karta ham, VPN ham, kripto ham kerak emas.",
+      "PUBG UC, Mobile Legends olmosi, Free Fire va yana 7 ta xizmat. UzCard, HUMO, Click yoki " +
+      "Uzum Bank bilan to'laysiz: xorijiy karta, VPN va kripto kerak emas.",
     answer:
       "GemPay — Telegram bot orqali o'yin valyutasini so'mda to'ldirish xizmati. " +
       "O'yinni tanlaysiz, Player ID ni kiritasiz, nikingiz bepul tekshirilib ko'rsatiladi — " +
       "tasdiqlaganingizdan keyingina to'laysiz. Kredit 1-5 daqiqada avtomatik tushadi. " +
       "To'lov: UzCard, HUMO, Click yoki Uzum Bank.",
     ctaPrimary: "Telegram'da ochish",
-    ctaSecondary: "O'yinlarni ko'rish",
-    payLabel: "To'lov usullari",
-    stats: [
-      { value: "10", label: "xizmat" },
-      { value: "1-5", label: "daqiqada yetkazish" },
-      { value: "24/7", label: "avtomatik ishlaydi" },
-    ],
+    ctaSecondary: "Android ilovasi",
   },
   games: {
-    eyebrow: "Katalog",
     title: "Qaysi o'yinni to'ldiramiz?",
-    lede: "Har biri uchun kerak bo'ladigan ID va o'rtacha yetkazish vaqti kartochkada ko'rsatilgan.",
-    popular: "Mashhur",
     open: "Ochish",
     topupOf: "{unit} to'ldirish",
     all: "Barcha xizmatlar",
   },
   how: {
-    eyebrow: "Qanday ishlaydi",
     title: "To'rt qadam, o'rtacha ikki daqiqa",
     lede: "Hech qanday ro'yxatdan o'tish yo'q — Telegram hisobingiz yetadi.",
     steps: [
       {
         title: "Botni oching",
-        text: "Telegram'da @Gempayuz_bot ni oching. Mini App ochiladi — alohida ilova o'rnatish shart emas.",
+        text: "Telegram'da @Gempayuz_bot ni oching. Do'kon shu yerning o'zida ochiladi, ilova o'rnatish shart emas.",
       },
       {
-        title: "O'yinni va paketni tanlang",
-        text: "Katalogdan o'yinni tanlaysiz, paketlar joriy narx bilan so'mda ko'rinadi.",
+        title: "O'yinni tanlab, ID ni yozing",
+        text: "Player ID o'yindagi profilingizda, ismingiz ostida turadi. Tekshirish bepul.",
       },
       {
-        title: "ID ni kiriting — nik tekshiriladi",
-        text:
-          "Player ID ni yozasiz, tizim o'yin serveridan nikingizni bepul so'rab oladi va ekranda ko'rsatadi. " +
-          "Noto'g'ri odamga pul ketishi shu bosqichda to'xtaydi.",
+        title: "Nikni ko'ring, paketni tanlang",
+        text: "O'yindagi nikingiz ekranga chiqadi. Sizniki bo'lsa, paketni tanlaysiz: narxi so'mda yozilgan.",
       },
       {
         title: "So'mda to'lang",
         text: "UzCard, HUMO, Click, Uzum Bank yoki bot balansi. Kredit 1-5 daqiqada hisobingizga tushadi.",
       },
     ],
-    note: "ID tekshiruvi bepul va to'lovdan OLDIN bo'ladi — tasdiqlamaguningizcha pul yechilmaydi.",
+    note:
+      "Nik begona chiqsa, to'lamang va ID ni qayta yozing. To'lovdan keyin boshqa odamning hisobiga tushgan to'ldirish qaytarilmaydi.",
   },
   why: {
-    eyebrow: "Nega GemPay",
     title: "Nima uchun aynan shu yerda",
     lede: "Vositachi tanlashda faqat narx emas, xatolikdan qanday himoyalanganingiz ham muhim.",
     items: [
@@ -265,8 +241,8 @@ const uz: Copy = {
         icon: "shield-check",
         title: "ID to'lovdan oldin tekshiriladi",
         text:
-          "Nikingiz ekranda ko'rsatiladi va siz tasdiqlaysiz. Bitta raqam xato terilib, " +
-          "begona hisobga UC ketib qolishi — bu yerda mumkin emas.",
+          "Nikingiz ekranga chiqadi va siz tasdiqlaysiz. Bitta raqam xato terilsa, begona nik " +
+          "darhol ko'rinadi, pul esa hali yechilmagan bo'ladi.",
       },
       {
         icon: "wallet",
@@ -306,7 +282,6 @@ const uz: Copy = {
     ],
   },
   trust: {
-    eyebrow: "Xavfsizlik",
     title: "Hisobingiz sizda qoladi",
     lede:
       "GemPay hech qachon parolingizni, SMS kodingizni yoki hisobingizga kirishni so'ramaydi. " +
@@ -315,13 +290,12 @@ const uz: Copy = {
       "Parol yoki tasdiqlash kodi hech qachon so'ralmaydi",
       "Faqat ochiq Player ID kerak — hisobga kirilmaydi",
       "To'lov O'zbekiston to'lov tizimlari orqali o'tadi",
-      "Nik tasdiqlanmaguncha pul yechilmaydi",
+      "ID tekshirilmaguncha pul yechilmaydi",
       "Har buyurtma tarixda saqlanadi",
     ],
     cta: "Botni ochish",
   },
   faq: {
-    eyebrow: "Savol-javob",
     title: "Ko'p so'raladigan savollar",
     lede: "Javob topilmasa — @StarsPaymeeSupport ga yozing.",
     items: [
@@ -342,9 +316,10 @@ const uz: Copy = {
       {
         q: "Player ID ni noto'g'ri kiritsam nima bo'ladi?",
         a:
-          "Hech narsa yo'qotmaysiz. To'lovdan oldin tizim ID bo'yicha nikingizni o'yin " +
-          "serveridan so'rab oladi va ekranda ko'rsatadi. Nik notanish bo'lsa — bekor qilasiz " +
-          "va ID ni qayta kiritasiz. Pul faqat siz tasdiqlagandan keyin yechiladi.",
+          "To'lovdan oldin tizim ID bo'yicha nikingizni ko'rsatadi. Nik begona bo'lsa, to'lamang: " +
+          "ID ni qayta kiritasiz va hech narsa yo'qotmaysiz. Ayrim o'yinlarda nik tekshirilmaydi, " +
+          "u yerda ID ni o'yindagi bilan yana bir bor solishtiring. To'lovdan keyin boshqa odamning " +
+          "hisobiga tushgan to'ldirish qaytarilmaydi.",
       },
       {
         q: "Kredit qancha vaqtda tushadi?",
@@ -470,7 +445,6 @@ const uz: Copy = {
   blog: {
     title: "Blog",
     lede: "O'yin to'ldirish bo'yicha qo'llanmalar, taqqoslashlar va muammo yechimlari.",
-    readMore: "O'qish",
     minutes: "daqiqa",
     updated: "Yangilandi",
     backToBlog: "Blogga qaytish",
@@ -499,64 +473,51 @@ const ru: Copy = {
     close: "Закрыть",
   },
   hero: {
-    badge: "Для Узбекистана",
     titleLead: "Пополните игровой счёт",
     titleAccent: "в сумах",
     titleTail: "",
     lede:
-      "PUBG UC, алмазы Mobile Legends, Free Fire, CP для CODM и ещё 6 сервисов — " +
-      "картой UzCard, HUMO, через Click или Uzum Bank. Без зарубежной карты, VPN и криптовалюты.",
+      "PUBG UC, алмазы Mobile Legends, Free Fire и ещё 7 сервисов. Платите через UzCard, HUMO, " +
+      "Click или Uzum Bank: зарубежная карта, VPN и криптовалюта не нужны.",
     answer:
       "GemPay — сервис пополнения игровой валюты в сумах через Telegram-бота. " +
       "Вы выбираете игру, вводите Player ID, система бесплатно проверяет и показывает ваш ник — " +
       "оплата проходит только после вашего подтверждения. Зачисление автоматическое, за 1-5 минут. " +
       "Оплата: UzCard, HUMO, Click или Uzum Bank.",
     ctaPrimary: "Открыть в Telegram",
-    ctaSecondary: "Смотреть игры",
-    payLabel: "Способы оплаты",
-    stats: [
-      { value: "10", label: "сервисов" },
-      { value: "1-5", label: "минут на зачисление" },
-      { value: "24/7", label: "работает автоматически" },
-    ],
+    ctaSecondary: "Приложение для Android",
   },
   games: {
-    eyebrow: "Каталог",
     title: "Какую игру пополняем?",
-    lede: "Нужный ID и среднее время зачисления указаны прямо на карточке.",
-    popular: "Популярное",
     open: "Открыть",
     topupOf: "Пополнение: {unit}",
     all: "Все сервисы",
   },
   how: {
-    eyebrow: "Как это работает",
     title: "Четыре шага, в среднем две минуты",
     lede: "Никакой регистрации — достаточно вашего аккаунта Telegram.",
     steps: [
       {
         title: "Откройте бота",
-        text: "Откройте @Gempayuz_bot в Telegram. Запустится Mini App — отдельное приложение ставить не нужно.",
+        text: "Откройте @Gempayuz_bot в Telegram. Магазин запустится прямо в чате, ставить приложение не нужно.",
       },
       {
-        title: "Выберите игру и пакет",
-        text: "Выбираете игру в каталоге, пакеты показываются с актуальной ценой в сумах.",
+        title: "Выберите игру и введите ID",
+        text: "Player ID указан в профиле игры, под вашим именем. Проверка бесплатная.",
       },
       {
-        title: "Введите ID — ник проверится",
-        text:
-          "Вводите Player ID, система бесплатно запрашивает ваш ник с игрового сервера и показывает его. " +
-          "Ошибка в одной цифре останавливается именно здесь.",
+        title: "Проверьте ник, выберите пакет",
+        text: "На экране появится ваш ник из игры. Если он ваш, выбирайте пакет: цена указана в сумах.",
       },
       {
         title: "Оплатите в сумах",
-        text: "UzCard, HUMO, Click или Uzum Bank или баланс бота. Зачисление за 1-5 минут.",
+        text: "UzCard, HUMO, Click, Uzum Bank или баланс бота. Зачисление за 1-5 минут.",
       },
     ],
-    note: "Проверка ID бесплатна и происходит ДО оплаты — деньги не списываются, пока вы не подтвердите ник.",
+    note:
+      "Если ник чужой, не платите и введите ID заново. Пополнение, которое после оплаты ушло на чужой аккаунт, не возвращается.",
   },
   why: {
-    eyebrow: "Почему GemPay",
     title: "Почему именно здесь",
     lede: "При выборе посредника важна не только цена, но и то, как вы защищены от ошибки.",
     items: [
@@ -564,8 +525,8 @@ const ru: Copy = {
         icon: "shield-check",
         title: "ID проверяется до оплаты",
         text:
-          "Ваш ник показывается на экране, и вы его подтверждаете. Опечатка в одной цифре " +
-          "и UC на чужом аккаунте — здесь невозможно.",
+          "Ваш ник появляется на экране, и вы его подтверждаете. Если ошиблись в одной цифре, " +
+          "сразу увидите чужой ник, а деньги ещё не списаны.",
       },
       {
         icon: "wallet",
@@ -605,7 +566,6 @@ const ru: Copy = {
     ],
   },
   trust: {
-    eyebrow: "Безопасность",
     title: "Аккаунт остаётся у вас",
     lede:
       "GemPay никогда не просит пароль, SMS-код или доступ к аккаунту. Для пополнения " +
@@ -614,13 +574,12 @@ const ru: Copy = {
       "Пароль и коды подтверждения не запрашиваются никогда",
       "Нужен только открытый Player ID — вход в аккаунт не выполняется",
       "Оплата проходит через платёжные системы Узбекистана",
-      "Деньги не списываются, пока ник не подтверждён",
+      "Деньги не списываются, пока ID не проверен",
       "Каждый заказ сохраняется в истории",
     ],
     cta: "Открыть бота",
   },
   faq: {
-    eyebrow: "Вопросы и ответы",
     title: "Частые вопросы",
     lede: "Не нашли ответ — напишите в @StarsPaymeeSupport.",
     items: [
@@ -641,9 +600,9 @@ const ru: Copy = {
       {
         q: "Что будет, если я введу Player ID неправильно?",
         a:
-          "Вы ничего не потеряете. До оплаты система запрашивает ваш ник по ID с игрового сервера " +
-          "и показывает его на экране. Если ник незнакомый — отменяете и вводите ID заново. " +
-          "Деньги списываются только после вашего подтверждения.",
+          "До оплаты система показывает ваш ник по ID. Если ник чужой, не платите: введите ID заново " +
+          "и ничего не потеряете. В некоторых играх ник не проверяется, там ещё раз сверьте ID с игрой. " +
+          "Пополнение, которое после оплаты ушло на чужой аккаунт, не возвращается.",
       },
       {
         q: "Как быстро приходит зачисление?",
@@ -768,7 +727,6 @@ const ru: Copy = {
   blog: {
     title: "Блог",
     lede: "Руководства, сравнения и разбор проблем по пополнению игр.",
-    readMore: "Читать",
     minutes: "мин",
     updated: "Обновлено",
     backToBlog: "Вернуться в блог",
@@ -797,64 +755,51 @@ const en: Copy = {
     close: "Close",
   },
   hero: {
-    badge: "Built for Uzbekistan",
     titleLead: "Top up your game account",
     titleAccent: "in so'm",
     titleTail: "",
     lede:
-      "PUBG UC, Mobile Legends diamonds, Free Fire, CODM CP and six more services — " +
-      "paid with UzCard, HUMO, Click or Uzum Bank. No foreign card, no VPN, no crypto.",
+      "PUBG UC, Mobile Legends diamonds, Free Fire and seven more services. Pay with UzCard, HUMO, " +
+      "Click or Uzum Bank: no foreign card, VPN or crypto needed.",
     answer:
       "GemPay tops up in-game currency in Uzbek so'm through a Telegram bot. " +
       "You pick the game, enter your Player ID, and your nickname is verified and shown for free — " +
       "you only pay after confirming it. Delivery is automatic within 1-5 minutes. " +
       "Payment: UzCard, HUMO, Click or Uzum Bank.",
     ctaPrimary: "Open in Telegram",
-    ctaSecondary: "Browse games",
-    payLabel: "Payment methods",
-    stats: [
-      { value: "10", label: "services" },
-      { value: "1-5", label: "minutes to deliver" },
-      { value: "24/7", label: "fully automatic" },
-    ],
+    ctaSecondary: "Android app",
   },
   games: {
-    eyebrow: "Catalogue",
     title: "Which game are we topping up?",
-    lede: "The ID you need and the average delivery time are on every card.",
-    popular: "Popular",
     open: "Open",
     topupOf: "{unit} top-up",
     all: "All services",
   },
   how: {
-    eyebrow: "How it works",
     title: "Four steps, about two minutes",
     lede: "No sign-up — your Telegram account is enough.",
     steps: [
       {
         title: "Open the bot",
-        text: "Open @Gempayuz_bot in Telegram. The Mini App launches right there — nothing to install.",
+        text: "Open @Gempayuz_bot in Telegram. The store launches right in the chat, nothing to install.",
       },
       {
-        title: "Pick the game and a pack",
-        text: "Choose your game from the catalogue; packs are listed with their current price in so'm.",
+        title: "Pick a game, enter your ID",
+        text: "Your Player ID is in the game profile, under your name. The check is free.",
       },
       {
-        title: "Enter your ID — the nickname is checked",
-        text:
-          "Type your Player ID and the system fetches your nickname from the game server for free and " +
-          "shows it. A single mistyped digit is caught right here.",
+        title: "Check the nickname, choose a pack",
+        text: "Your in-game nickname appears on screen. If it is yours, choose a pack: prices are in so'm.",
       },
       {
         title: "Pay in so'm",
-        text: "UzCard, HUMO, Click or Uzum Bank or your bot balance. Credit lands within 1-5 minutes.",
+        text: "UzCard, HUMO, Click, Uzum Bank or your bot balance. Credit lands within 1-5 minutes.",
       },
     ],
-    note: "The ID check is free and happens BEFORE payment — nothing is charged until you confirm the nickname.",
+    note:
+      "If the nickname is not yours, do not pay: enter the ID again. A top-up that reached someone else's account after payment cannot be refunded.",
   },
   why: {
-    eyebrow: "Why GemPay",
     title: "What makes this different",
     lede: "When you pick a reseller, price is only half of it — the other half is how you are protected from mistakes.",
     items: [
@@ -862,8 +807,8 @@ const en: Copy = {
         icon: "shield-check",
         title: "ID verified before payment",
         text:
-          "Your nickname appears on screen and you confirm it. One wrong digit sending UC to a " +
-          "stranger simply cannot happen here.",
+          "Your nickname appears on screen and you confirm it. If one digit is wrong, you see a " +
+          "stranger's nickname right away, before any money is charged.",
       },
       {
         icon: "wallet",
@@ -900,7 +845,6 @@ const en: Copy = {
     ],
   },
   trust: {
-    eyebrow: "Safety",
     title: "Your account stays yours",
     lede:
       "GemPay never asks for your password, an SMS code, or access to your account. Topping up " +
@@ -909,13 +853,12 @@ const en: Copy = {
       "Passwords and verification codes are never requested",
       "Only the public Player ID is needed — we never log into your account",
       "Payments run through Uzbekistan's own payment systems",
-      "Nothing is charged until the nickname is confirmed",
+      "Nothing is charged until the ID is checked",
       "Every order is kept in your history",
     ],
     cta: "Open the bot",
   },
   faq: {
-    eyebrow: "FAQ",
     title: "Frequently asked questions",
     lede: "Still stuck? Message @StarsPaymeeSupport.",
     items: [
@@ -935,8 +878,10 @@ const en: Copy = {
       {
         q: "What if I enter the wrong Player ID?",
         a:
-          "You lose nothing. Before payment the system looks your nickname up on the game server and shows " +
-          "it. If it is not you, cancel and re-enter the ID. Money is only taken after you confirm.",
+          "Before payment the system shows your nickname by ID. If it belongs to someone else, do not " +
+          "pay: enter the ID again and you lose nothing. Some games have no nickname check, so compare " +
+          "the ID with the one in the game once more. A top-up that reached someone else's account " +
+          "after payment cannot be refunded.",
       },
       {
         q: "How fast does the credit arrive?",
@@ -1059,7 +1004,6 @@ const en: Copy = {
   blog: {
     title: "Blog",
     lede: "Guides, comparisons and fixes for game top-ups.",
-    readMore: "Read",
     minutes: "min",
     updated: "Updated",
     backToBlog: "Back to blog",

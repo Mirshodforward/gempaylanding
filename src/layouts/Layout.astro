@@ -18,6 +18,7 @@ import {
   type Locale,
 } from "../data/site";
 import { alternatesFor, type Alternate } from "../lib/seo";
+import { lighten } from "../lib/color";
 import Analytics from "../components/Analytics.astro";
 import "../styles/app.css";
 
@@ -42,7 +43,7 @@ interface Props {
   /** `<body>` ga qo'shimcha sinf (masalan o'yin aksenti uchun) */
   bodyClass?: string;
   /** Sahifa aksentini almashtirish — o'yin sahifalarida */
-  accent?: { color: string; rgb: string; color2: string };
+  accent?: { color: string; rgb: string };
 }
 
 const {
@@ -67,12 +68,11 @@ const canonical = absoluteUrl(localePath(locale, path));
 const alternates: Alternate[] = alternatesFor(path, availableLocales);
 const ogImage = absoluteUrl(image);
 
-/** Sahifa aksentini `:root` ustidan qayta yozadi — tokenlar shundan ergashadi. */
+/** Sahifa aksentini `:root` ustidan qayta yozadi — tokenlar shundan ergashadi.
+ *  Matn tusi (`--accent-ink`) oqartirib olinadi: o'yin ranglarining bir qismi
+ *  binafsha yerda kichik matn uchun yetarli kontrast bermaydi. */
 const accentStyle = accent
-  ? `--accent:${accent.color};--accent-rgb:${accent.rgb};--accent-2:${accent.color2};` +
-    // O'yin rangi matn uchun ham yetarli kontrast beradi (hammasi >5:1),
-    // shuning uchun `--accent-ink` ham o'shanga tenglashtiriladi.
-    `--accent-ink:${accent.color};`
+  ? `--accent:${accent.color};--accent-rgb:${accent.rgb};--accent-ink:${lighten(accent.color, 0.35)};`
   : undefined;
 ---
 
@@ -134,7 +134,7 @@ const accentStyle = accent
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#070A14" />
+    <meta name="theme-color" content="#5B21D0" />
     <meta name="application-name" content={ORG.name} />
     <meta name="apple-mobile-web-app-title" content={ORG.name} />
 
@@ -142,7 +142,7 @@ const accentStyle = accent
     {/* Faqat lotin subseti oldindan yuklanadi — u har sahifada, birinchi
         ekranda ishlatiladi. Kirill faqat RU sahifada kerak, uni brauzer
         `unicode-range` bo'yicha o'zi so'raydi. */}
-    <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/russo-one-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     {/* --------------------------------------------------- tasdiqlashlar -- */}

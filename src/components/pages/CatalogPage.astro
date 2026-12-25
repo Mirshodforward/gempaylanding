@@ -10,17 +10,15 @@
  *      ichki og'irlik to'playdi va uni o'yin sahifalariga uzatadi.
  */
 import Layout from "../../layouts/Layout.astro";
-import Aurora from "../Aurora.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
 import GameCard from "../GameCard.astro";
 import AnswerBox from "../AnswerBox.astro";
-import Breadcrumbs from "../Breadcrumbs.astro";
+import PageHead from "../PageHead.astro";
 import Cta from "../CTA.astro";
-import SectionHead from "../SectionHead.astro";
 
 import { t } from "../../i18n/ui";
-import { GAMES, STEAM, CATALOG, etaText } from "../../data/games";
+import { GAMES, STEAM, CATALOG } from "../../data/games";
 import type { Locale } from "../../data/site";
 import {
   graph,
@@ -127,38 +125,30 @@ const schema = graph(
   ]}
   schema={schema}
 >
-  <Aurora />
   <Header locale={locale} path={path} />
 
   <main id="main">
-    <div class="wrap">
-      <Breadcrumbs items={crumbs} locale={locale} />
+    <PageHead locale={locale} crumbs={crumbs} title={META.h1} lede={META.lede} />
 
-      <header class="chead">
-        <h1>{META.h1}</h1>
-        <p class="lede">{META.lede}</p>
-      </header>
-
-      <AnswerBox title={c.blog.answerTitle} text={META.answer} />
-    </div>
-
-    <section class="section">
+    {/* Taxtalar javob blokidan OLDIN: bu sahifaga o'yinini qidirib kelishadi */}
+    <section class="cat" aria-labelledby="cat-h">
       <div class="wrap">
-        <SectionHead eyebrow={c.games.eyebrow} title={META.gamesTitle} />
+        <h2 class="cat__h" id="cat-h">{META.gamesTitle}</h2>
         <div class="cgrid">
-          {GAMES.map((g, i) => <GameCard game={g} locale={locale} index={i} eager={i < 5} />)}
+          {GAMES.map((g, i) => <GameCard game={g} locale={locale} eager={i < 6} />)}
         </div>
-      </div>
-    </section>
 
-    {/* Steam o'yin emas — hamyon. Alohida bo'limda turgani aniqroq, chunki
-        u yerda Player ID emas, LOGIN so'raladi. */}
-    <section class="section">
-      <div class="wrap">
-        <SectionHead eyebrow={c.games.eyebrow} title={META.walletTitle} lede={META.walletLede} />
-        <div class="cgrid cgrid--one">
+        {/* Steam o'yin emas — hamyon. Alohida turgani aniqroq, chunki
+            u yerda Player ID emas, LOGIN so'raladi. */}
+        <div class="cwallet">
+          <div>
+            <h2 class="cat__h">{META.walletTitle}</h2>
+            <p class="lede">{META.walletLede}</p>
+          </div>
           <GameCard game={STEAM} locale={locale} />
         </div>
+
+        <AnswerBox title={c.blog.answerTitle} text={META.answer} />
       </div>
     </section>
 
@@ -169,24 +159,49 @@ const schema = graph(
 </Layout>
 
 <style>
-  .chead {
-    position: relative;
-    z-index: var(--z-body);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-4);
-    padding-block: clamp(24px, 4vw, 44px) clamp(24px, 4vw, 40px);
-    max-width: 46ch;
+  .cat {
+    padding-block: clamp(28px, 3.6vw, 48px) clamp(48px, 6vw, 88px);
+  }
+
+  .cat__h {
+    font-size: var(--t-xl);
+    margin-bottom: var(--sp-4);
   }
 
   .cgrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 19vw, 196px), 1fr));
-    gap: clamp(10px, 1.6vw, 18px);
+    gap: 12px;
+    /* Engashgan taxtalarning burchagi ustundan chiqib ketmasin */
+    padding-inline: 14px;
   }
 
-  /* Bitta kartochka butun qatorga cho'zilmasin */
-  .cgrid--one {
-    grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 19vw, 196px), 196px));
+  .cwallet {
+    display: grid;
+    gap: var(--sp-4);
+    margin-block: clamp(40px, 5vw, 68px) clamp(40px, 5vw, 60px);
+  }
+
+  .cwallet > :global(.gcard) {
+    margin-inline: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .cgrid {
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-inline: 17px;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .cgrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cwallet {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(28px, 4vw, 56px);
+    }
   }
 </style>

@@ -2,7 +2,8 @@
 /**
  * Yopishqoq sarlavha paneli.
  *
- * Skroll qilinganda fon paydo bo'ladi (`.is-stuck`) — buni JS emas,
+ * Boshida fon yo'q — ostidagi binafsha yer ko'rinadi. Skroll qilinganda to'q
+ * fon paydo bo'ladi (`.is-stuck`) — buni JS emas,
  * `IntersectionObserver` bilan kuzatiladigan 1px «qorovul» element hal
  * qiladi. Skroll hodisasiga ulanish har kadrda ishlaydi va mobilda
  * sezilarli jank beradi; observer esa faqat holat o'zgarganda uyg'onadi.
@@ -21,10 +22,14 @@ interface Props {
   available?: readonly Locale[];
   /** Tarjimasi yo'q tilda qayerga o'tish kerak */
   fallbackPath?: string;
+  /** Boshidan to'q fon — sahifa boshi sariq bo'lganda oq matn o'qilmaydi */
+  solid?: boolean;
 }
 
-const { locale, path, available = LOCALES, fallbackPath = "" } = Astro.props;
+const { locale, path, available = LOCALES, fallbackPath = "", solid = false } = Astro.props;
 const c = t(locale);
+/** Joriy sahifa — menyuda belgilanadi */
+const here = localePath(locale, path);
 
 const links = [
   // Katalog — haqiqiy sahifa, langar emas: har sahifadagi bu havola
@@ -51,12 +56,20 @@ const links = [
 
 <div class="sentinel" aria-hidden="true"></div>
 
-<header class="hdr" id="hdr">
+<header class:list={["hdr", solid && "is-solid"]} id="hdr">
   <div class="wrap hdr__in">
     <Logo locale={locale} />
 
     <nav class="hdr__nav" aria-label={c.nav.menu}>
-      {links.filter((l) => !l.anchor).map((l) => <a class="hdr__link" href={l.href}>{l.label}</a>)}
+      {
+        links
+          .filter((l) => !l.anchor)
+          .map((l) => (
+            <a class="hdr__link" href={l.href} aria-current={l.href === here ? "page" : undefined}>
+              {l.label}
+            </a>
+          ))
+      }
     </nav>
 
     <div class="hdr__right">
@@ -95,74 +108,77 @@ const links = [
     position: sticky;
     top: 0;
     z-index: var(--z-nav);
-    /* Boshida fon YO'Q — hero bilan qo'shilib ketadi, sahifa balandroq
-       ko'rinadi. Fon faqat skrolldan keyin qo'shiladi. */
-    background: transparent;
-    border-bottom: 1px solid transparent;
-    transition:
-      background-color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease),
-      backdrop-filter var(--dur) var(--ease);
+    transition: background-color var(--dur) var(--ease);
   }
 
-  .hdr.is-stuck {
-    background: rgba(var(--bg-rgb), 0.72);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    border-bottom-color: var(--line);
+  .hdr.is-solid,
+  .hdr.is-stuck,
+  .hdr.is-open {
+    background: var(--ink);
   }
 
   .hdr__in {
     display: flex;
     align-items: center;
     gap: var(--sp-5);
-    height: 68px;
+    height: var(--hdr-h);
   }
 
   .hdr__nav {
     display: none;
     align-items: center;
-    gap: 2px;
-    margin-inline-start: var(--sp-3);
+    gap: 4px;
+    margin-inline-start: var(--sp-4);
   }
 
   .hdr__link {
-    padding: 8px 13px;
-    border-radius: var(--r-sm);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    color: var(--text-2);
-    transition:
-      color var(--dur-fast) var(--ease),
-      background-color var(--dur-fast) var(--ease);
+    position: relative;
+    padding: 10px 13px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #fff;
+    /* Havola matni hech qachon ikki qatorga tushmasin: joy yetmasa, yangi
+       havola emas, burger menyu kerak (pastdagi `min-width: 900px`). */
+    white-space: nowrap;
   }
 
-  .hdr__link:hover {
-    color: var(--text);
-    background: var(--surface);
+  .hdr__link::after {
+    content: "";
+    position: absolute;
+    inset: auto 12px 4px;
+    height: 3px;
+    background: var(--cyan);
+    transform: skewX(-40deg) scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--dur) var(--ease);
+  }
+
+  .hdr__link:hover::after,
+  .hdr__link[aria-current="page"]::after {
+    transform: skewX(-40deg) scaleX(1);
   }
 
   .hdr__right {
     display: flex;
     align-items: center;
-    gap: var(--sp-2);
+    gap: var(--sp-4);
     margin-inline-start: auto;
   }
 
   .hdr__cta {
     display: none;
-    padding: 11px 20px;
+    min-height: 42px;
+    padding: 8px 20px;
+    font-size: 0.9375rem;
   }
 
   .hdr__burger {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: var(--r-sm);
-    color: var(--text);
-    border: 1px solid var(--line);
-    background: var(--surface);
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    color: #fff;
   }
 
   @media (min-width: 900px) {
@@ -175,21 +191,13 @@ const links = [
     }
   }
 
-  /* Havola matni hech qachon ikki qatorga tushmasin: joy yetmasa, yangi
-     havola emas, burger menyu kerak (yuqoridagi `min-width: 900px`). */
-  .hdr__link {
-    white-space: nowrap;
-  }
-
   /* ---------------------------------------------------------- mobil ----- */
 
   .mnav {
     position: fixed;
-    inset: 68px 0 0;
+    inset: var(--hdr-h) 0 0;
     z-index: calc(var(--z-nav) - 1);
-    background: rgba(var(--bg-rgb), 0.94);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background: var(--ink);
     overflow-y: auto;
   }
 
@@ -200,23 +208,20 @@ const links = [
   .mnav__panel {
     display: flex;
     flex-direction: column;
-    gap: var(--sp-1);
-    padding: var(--sp-5) var(--gutter) var(--sp-8);
+    padding: var(--sp-3) var(--gutter) var(--sp-8);
   }
 
   .mnav__link {
-    padding: 16px 14px;
-    border-radius: var(--r-md);
-    font-family: var(--font-display);
-    font-size: var(--t-lg);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    padding: 15px 2px;
     border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.25;
+    color: #fff;
   }
 
   .mnav__cta {
-    margin-top: var(--sp-5);
-    width: 100%;
+    margin: var(--sp-6) 6px 0;
   }
 
   @media (min-width: 900px) {
@@ -245,6 +250,7 @@ const links = [
     const setOpen = (open: boolean) => {
       mnav.hidden = !open;
       burger.setAttribute("aria-expanded", String(open));
+      hdr?.classList.toggle("is-open", open);
       // Menyu ochiqda orqa fon skroll bo'lmasin
       document.body.style.overflow = open ? "hidden" : "";
     };

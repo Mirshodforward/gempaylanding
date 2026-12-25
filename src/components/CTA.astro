@@ -1,5 +1,7 @@
 ---
 /** Yakuniy chaqiriq — sahifa oxiridagi oxirgi konversiya imkoniyati. */
+import { Image } from "astro:assets";
+import mark from "../assets/brand/gempay-mark.png";
 import Icon from "./Icon.astro";
 import { botLinkFor, localePath, type Locale } from "../data/site";
 import { t } from "../i18n/ui";
@@ -21,21 +23,17 @@ const { locale, title, lede, gameCode, href, primary } = Astro.props;
 const c = t(locale);
 ---
 
-<section class="section">
-  <div class="wrap">
-    <div class="cta">
-      <h2 class="cta__title">{title ?? c.cta.title}</h2>
-      <p class="lede cta__lede">{lede ?? c.cta.lede}</p>
-      <div class="cta__actions">
-        <a class="btn btn--primary btn--lg" href={href ?? botLinkFor(gameCode)} target="_blank" rel="noopener">
-          <Icon name="telegram" size={19} />
-          {primary ?? c.cta.primary}
-        </a>
-        <a class="btn btn--lg btn--ghost" href={localePath(locale, "blog")}>
-          <Icon name="book" size={17} />
-          {c.cta.secondary}
-        </a>
-      </div>
+<section class="cta on-violet">
+  <Image src={mark} alt="" width={440} densities={[1]} loading="lazy" class="cta__mark" />
+  <div class="wrap cta__in">
+    <h2 class="cta__title lean">{title ?? c.cta.title}</h2>
+    <p class="lede">{lede ?? c.cta.lede}</p>
+    <div class="acts cta__actions">
+      <a class="btn btn--primary btn--lg" href={href ?? botLinkFor(gameCode)} target="_blank" rel="noopener">
+        <Icon name="telegram" size={20} />
+        {primary ?? c.cta.primary}
+      </a>
+      <a class="link" href={localePath(locale, "blog")}>{c.cta.secondary}</a>
     </div>
   </div>
 </section>
@@ -43,44 +41,43 @@ const c = t(locale);
 <style>
   .cta {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--sp-4);
-    padding: clamp(40px, 6vw, 76px) clamp(24px, 4vw, 56px);
-    border-radius: var(--r-xl);
     overflow: hidden;
-    border: 1px solid rgba(var(--accent-rgb), 0.26);
-    background:
-      radial-gradient(ellipse 90% 130% at 50% 0%, rgba(var(--accent-rgb), 0.24), transparent 66%),
-      var(--surface);
   }
 
-  /* Yuqori qirradagi yorug' chiziq — «gem-cut» tilining takrori */
-  .cta::before {
-    content: "";
-    position: absolute;
-    inset-inline: 18%;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  .cta__in {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-4);
+    padding-block: clamp(52px, 7vw, 104px);
   }
 
   .cta__title {
-    max-width: 18ch;
-  }
-
-  .cta__lede {
-    text-align: center;
-    max-width: 52ch;
+    max-width: 16ch;
+    font-size: var(--t-3xl);
   }
 
   .cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--sp-3);
-    margin-top: var(--sp-2);
+    margin-top: var(--sp-4);
+  }
+
+  /* Belgi o'ng chetdan chiqib turadi: sahifa boshlangan rang va belgi bilan tugaydi */
+  .cta :global(.cta__mark) {
+    position: absolute;
+    top: 50%;
+    right: -7%;
+    width: clamp(260px, 42vw, 620px);
+    height: auto;
+    transform: translateY(-50%);
+    opacity: 0.9;
+  }
+
+  @media (max-width: 760px) {
+    .cta :global(.cta__mark) {
+      top: 0;
+      right: -90px;
+      transform: translateY(-22%);
+      opacity: 0.55;
+    }
   }
 </style>

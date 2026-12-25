@@ -60,6 +60,23 @@ export function coverKeyOf(slug: string, keywords: readonly string[]): CoverKey 
   return fromKeywords.length === 1 ? fromKeywords[0] : null;
 }
 
+/** Rasm kaliti: o‘yin yoki Telegram mahsuloti. */
+export type ArtKey = CoverKey | "stars" | "premium";
+
+/**
+ * Sahifa boshidagi va muqovadagi rasm nima haqida bo‘lishi.
+ * Slug birinchi: «brawl-stars» o‘yin, «telegram-stars» esa Telegram yulduzi.
+ * Kalit so‘zlar oxirida: Premium haqidagi maqola kalitida PUBG ham uchrab qoladi.
+ */
+export function artKeyOf(slug: string, keywords: readonly string[]): ArtKey | null {
+  const s = slug.toLowerCase();
+  const game = matches(s)[0];
+  if (game) return game;
+  if (/premium/.test(s)) return "premium";
+  if (/stars/.test(s)) return "stars";
+  return coverKeyOf(slug, keywords);
+}
+
 /**
  * Muqova sarlavhasidan emoji/piktogrammalarni olib tashlaydi: shriftda ular yo‘q,
  * next/og esa ularni twemoji CDN’dan yuklashga urinadi (build vaqtida tarmoqqa bog‘liqlik).

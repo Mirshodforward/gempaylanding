@@ -7,7 +7,7 @@
  */
 import type { APIRoute } from "astro";
 import { ARTICLES, contentFor } from "../../../../data/blog";
-import { coverKeyOf } from "../../../../lib/coverKey.ts";
+import { artKeyOf, type ArtKey } from "../../../../lib/coverKey.ts";
 import { renderCover, type CoverLocale } from "../../../../lib/cover";
 
 const LOCALES: CoverLocale[] = ["uz", "ru", "en"];
@@ -27,8 +27,7 @@ export const GET: APIRoute = async ({ params, props }) => {
   const content = contentFor(article, locale) ?? contentFor(article, "uz")!;
   const png = await renderCover({
     title: content.title,
-    key: coverKeyOf(article.slug, article.keywords),
-    locale,
+    key: (article.game as ArtKey | undefined) ?? artKeyOf(article.slug, article.keywords),
   });
   return new Response(png, { headers: { "Content-Type": "image/png" } });
 };

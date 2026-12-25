@@ -7,13 +7,11 @@
  * qo'shsangiz u darhol uchalasida ham paydo bo'ladi.
  */
 import Layout from "../../layouts/Layout.astro";
-import Aurora from "../Aurora.astro";
 import Header from "../Header.astro";
 import Hero from "../Hero.astro";
 import AnswerBox from "../AnswerBox.astro";
 import AppStrip from "../AppStrip.astro";
 import TelegramStrip from "../TelegramStrip.astro";
-import Games from "../Games.astro";
 import HowItWorks from "../HowItWorks.astro";
 import Why from "../Why.astro";
 import Trust from "../Trust.astro";
@@ -123,40 +121,36 @@ const schema = graph(
   image="/og/default.png"
   schema={schema}
 >
-  <Aurora />
   <Header locale={locale} path="" />
 
   <main id="main">
+    {/* Bosh ekran ichida o'yin tanlash (`#oyinlar`) ham bor */}
     <Hero locale={locale} />
 
-    {/* AEO javob bloki — hero'dan keyin, katalogdan oldin. Javob mashinalari
-        sahifaning boshidan iqtibos olishga moyil. */}
+    {/* AEO javob bloki — bosh ekrandan keyin. Javob mashinalari sahifaning
+        boshidan iqtibos olishga moyil. */}
     <div class="wrap answer-slot">
       <AnswerBox title={c.blog.answerTitle} text={c.hero.answer} />
     </div>
 
-    {/* Ilova chizig'i — katalogdan OLDIN: ilova do'konda yo'q, shuning
-        uchun uni ko'rsatadigan yagona joy shu sahifa. Pastda qolsa
-        mijoz borligini bilmay ketardi. */}
-    <AppStrip locale={locale} />
+    <HowItWorks locale={locale} />
 
-    {/* Telegram Stars va Premium — yangi pul sahifalariga bosh sahifadan
-        to'g'ridan-to'g'ri yo'l. Ilova chizig'i ostida, katalog ustida. */}
+    {/* Telegram Stars va Premium — pul sahifalariga bosh sahifadan
+        to'g'ridan-to'g'ri yo'l, narxi bilan. */}
     <TelegramStrip locale={locale} />
 
-    <Games locale={locale} />
-    <HowItWorks locale={locale} />
-    <Why locale={locale} />
-    <Trust locale={locale} />
-    {/* Qo'llanmalar Trust'dan KEYIN: o'quvchi avval «bu xavfsizmi?» degan
-        savolga javob oladi, keyin chuqurroq o'qishga taklif qilinadi. */}
-    <LatestGuides locale={locale} />
-    <Faq
-      eyebrow={c.faq.eyebrow}
-      title={c.faq.title}
-      lede={c.faq.lede}
-      items={c.faq.items}
-    />
+    {/* Ilova do'konda yo'q, uni ko'rsatadigan yagona joy shu sahifa —
+        shuning uchun sahifadagi yagona sariq bo'lim. */}
+    <AppStrip locale={locale} />
+
+    {/* Uzoqroq o'qiladigan qism och yerda */}
+    <div class="on-light read">
+      <Why locale={locale} />
+      <Trust locale={locale} />
+      <LatestGuides locale={locale} />
+      <Faq title={c.faq.title} lede={c.faq.lede} items={c.faq.items} />
+    </div>
+
     <Cta locale={locale} />
   </main>
 
@@ -165,8 +159,6 @@ const schema = graph(
 
 <style>
   .answer-slot {
-    position: relative;
-    z-index: var(--z-body);
-    margin-top: clamp(28px, 5vw, 56px);
+    padding-top: clamp(36px, 4.4vw, 60px);
   }
 </style>

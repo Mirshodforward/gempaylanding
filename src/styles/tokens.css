@@ -1,13 +1,15 @@
 /* =============================================================================
    GemPay dizayn tokenlari
    -----------------------------------------------------------------------------
-   Konsept — «gem-cut» (qirrali tosh). Logo qirrali olti burchak, shuning uchun
-   butun sayt shu tilda gapiradi:
+   Konsept — «bitta burchak». Belgidagi GP harflari o'ngga engashgan; butun
+   sayt shu bitta burchakni (`--lean`) takrorlaydi:
 
-     · Fon — to'q kosmos, ustida binafsha↔moviy «aurora» dog'lari
-     · Yuzalar — qora soya emas, RANGLI NUR bilan ko'tariladi
-     · Chegara — bir tomoni yorug' gradient (qirraga tushgan yorug'lik)
-     · Har o'yin o'z rangini beradi: `--accent` almashsa, butun sahifa bo'yaladi
+     · O'yin taxtalari, tugmalar va katta sarlavhalar shu burchakda engashadi
+     · O'qiladigan matn (abzats, jadval, hujjat) DOIM tik turadi
+     · Yer — to'yingan binafsha (belgi rangi), qora-ko'k emas
+     · Asosiy harakat — tanga sariq. Sariq boshqa hech narsaga ishlatilmaydi:
+       ko'z sahifada «qayerni bosaman?» degan savolga bitta rang bilan javob
+       topadi. Istisno — ilova bo'limi, u butunlay sariq yerda turadi.
 
    Ranglar `oklch` da emas, `hex`+`rgb` da — eski Android WebView va Yandex
    brauzerining eskiroq versiyalari `oklch` ni tushunmaydi va sahifa rangsiz
@@ -16,83 +18,63 @@
 
 :root {
   /* ------------------------------------------------------------- brend --- */
-  --brand: #7c5cff;
-  --brand-rgb: 124, 92, 255;
-  --brand-bright: #9c86ff;
-  --brand-deep: #4f36c9;
+  --brand: #5b21d0;
+  --brand-rgb: 91, 33, 208;
+  --brand-bright: #b692ff;
+  --brand-deep: #3c1396;
 
-  --cyan: #22d3ee;
-  --cyan-rgb: 34, 211, 238;
-  --mint: #34d399;
-  --gold: #fbbf24;
-  --rose: #f43f5e;
+  /* Tanga — asosiy tugma va ilova bo'limi. `--coin-edge` tugmaning pastki
+     qirrasi: bosilganda tugma shu qirraga «o'tiradi». */
+  --coin: #ffcb2e;
+  --coin-rgb: 255, 203, 46;
+  --coin-edge: #c98a00;
+  --ink: #16072f;
+  --ink-rgb: 22, 7, 47;
+  --lavender: #f3edff;
 
-  /* Sahifa aksenti. O'yin sahifasi buni o'z rangiga almashtiradi — qolgan
-     hamma narsa (tugma, chegara, nur, belgi) avtomatik ergashadi. */
-  --accent: var(--brand);
-  --accent-rgb: var(--brand-rgb);
-  --accent-2: var(--cyan);
+  --cyan: #7fd8ff;
+  --mint: #6ff0b4;
+  --rose: #ff7d92;
 
-  /*
-   * MATN uchun aksent — fon va chegara uchun ishlatiladiganidan ALOHIDA.
-   *
-   * NEGA: brend binafshasi (#7c5cff) to'q fonda 4.22:1 beradi, WCAG AA esa
-   * oddiy matn uchun 4.5:1 talab qiladi. Fon yoki 1px chegara sifatida u
-   * mutlaqo yaxshi — kontrast talabi faqat MATNGA tegishli. Shuning uchun
-   * matn uchun yorug'roq tus ishlatiladi.
-   *
-   * O'yin sahifalarida bu qiymat o'yin rangiga almashadi: barcha o'yin
-   * ranglari to'q fonda 5:1 dan yuqori (eng pasti Free Fire ~5.1).
-   */
-  --accent-ink: var(--brand-bright);
+  /* Belgidagi harflar burchagi. Taxta, tugma va sarlavha — hammasi shundan. */
+  --lean: -10deg;
 
-  /* --------------------------------------------------------------- fon --- */
-  --bg: #070a14;
-  --bg-rgb: 7, 10, 20;
-  --bg-raised: #0c1120;
-  --bg-sunken: #04060d;
+  /* Sahifa aksenti. O'yin sahifasi buni o'z rangiga almashtiradi — belgi,
+     chegara va raqamlar ergashadi. Asosiy TUGMA esa doim sariq qoladi. */
+  --accent: var(--brand-bright);
+  --accent-rgb: 182, 146, 255;
+  /* Matn uchun aksent — fon ustida kamida 4.5:1 beradigan yorug'roq tus */
+  --accent-ink: #c9b0ff;
 
-  /* Kartochka yuzalari — shaffof, chunki ostidagi aurora ko'rinib turishi
-     kerak. To'liq qoraytirilsa sahifa yassi bo'lib qoladi. */
-  --surface: rgba(255, 255, 255, 0.035);
-  --surface-2: rgba(255, 255, 255, 0.055);
-  --surface-solid: #0e1424;
+  /* --------------------------------------------------------------- yer --- */
+  --bg: #1b0a40;
+  --bg-rgb: 27, 10, 64;
+  --bg-sunken: var(--ink);
+
+  --surface: #28125c;
+  --surface-2: #351b77;
+  --surface-solid: #28125c;
 
   /* ------------------------------------------------------------- matn --- */
-  --text: #eef2fb;
-  --text-2: #a8b3c9;
-  /* 4.5:1 dan o'tishi uchun yorug'roq: oldingi #6b7791 to'q fonda 4.40 berardi */
-  --text-3: #8996ad;
+  --text: #ffffff;
+  --text-2: #d6c9f4;
+  --text-3: #ab9ad4;
 
   /* ---------------------------------------------------------- chegara --- */
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --line: rgba(182, 146, 255, 0.2);
+  --line-strong: rgba(182, 146, 255, 0.42);
 
-  /* --------------------------------------------------------- gradient --- */
-  --grad-brand: linear-gradient(135deg, var(--brand) 0%, var(--cyan) 100%);
-  --grad-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
-  /* Qirra yorug'ligi: yuqori-chapdan pastga so'nadi */
-  --grad-edge: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.06) 32%,
-    rgba(255, 255, 255, 0) 62%
-  );
+  /* Yagona soya — ochiladigan ro'yxat va telefon ostida */
+  --lift: 0 18px 40px -14px rgba(var(--ink-rgb), 0.75);
 
-  /* ------------------------------------------------------------- nur ----- */
-  --glow-sm: 0 4px 20px -6px rgba(var(--accent-rgb), 0.4);
-  --glow: 0 12px 44px -12px rgba(var(--accent-rgb), 0.55);
-  --glow-lg: 0 28px 90px -20px rgba(var(--accent-rgb), 0.6);
-  /* Chuqurlik uchun qora soya ham kerak — lekin nurdan KEYIN, yumshoqroq */
-  --lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 30px -10px rgba(0, 0, 0, 0.6);
-
-  /* --------------------------------------------------------- radius ----- */
-  --r-xs: 8px;
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 30px;
-  --r-pill: 999px;
+  /* --------------------------------------------------------- burchak ----- */
+  /* Belgi qirrali kesilgan — burchaklar ham o'tkir, dumaloq «tabletka» yo'q */
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-pill: 4px;
 
   /* -------------------------------------------------------- masofa ------ */
   --sp-1: 4px;
@@ -106,50 +88,116 @@
   --sp-9: 96px;
   --sp-10: 128px;
 
-  /* Bo'limlar orasidagi masofa ekran bilan birga o'sadi.
-     Qiymat qo'shni bo'limlarda IKKI marta qo'shiladi (pastki + yuqori),
-     shuning uchun u ko'ringanidan ikki barobar katta ishlaydi — 128px
-     bergan versiyada bo'limlar orasi 256px bo'lib, sahifa uzilib qolgandek
-     ko'rinardi. */
-  --section-y: clamp(48px, 6vw, 84px);
+  /* Bo'limlar orasidagi masofa ekran bilan birga o'sadi. Bir xil yerdagi
+     qo'shni bo'limlarda u ikki marta qo'shiladi (pastki + yuqori). */
+  --section-y: clamp(44px, 5.4vw, 80px);
   --gutter: clamp(16px, 4vw, 32px);
   --maxw: 1200px;
+  /* Sarlavha paneli balandligi — bosh ekran uning ostidan boshlanadi */
+  --hdr-h: 68px;
   --maxw-prose: 68ch;
 
   /* -------------------------------------------------------- shrift ------ */
-  --font-display: "Unbounded", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Russo One — GemPay ilovasining o'z shrifti. Bitta qalinligi bor (400),
+     shuning uchun `font-weight` hech qachon ko'tarilmaydi. */
+  --font-display: "Russo One", "Arial Black", "Manrope", system-ui, sans-serif;
   --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 
   /* Suyuq shkala — 360px dan 1200px gacha silliq o'sadi */
-  --t-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
-  --t-sm: clamp(0.8125rem, 0.78rem + 0.18vw, 0.9375rem);
-  --t-base: clamp(0.9375rem, 0.9rem + 0.22vw, 1.0625rem);
-  --t-md: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --t-lg: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
-  --t-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
-  --t-2xl: clamp(1.875rem, 1.4rem + 2.2vw, 2.75rem);
-  --t-3xl: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
-  --t-hero: clamp(2.5rem, 1.4rem + 5vw, 5rem);
+  --t-xs: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --t-sm: clamp(0.875rem, 0.85rem + 0.14vw, 0.9375rem);
+  --t-base: clamp(1rem, 0.97rem + 0.16vw, 1.0625rem);
+  --t-md: clamp(1.0625rem, 1.02rem + 0.24vw, 1.1875rem);
+  --t-lg: clamp(1.1875rem, 1.1rem + 0.44vw, 1.4375rem);
+  --t-xl: clamp(1.4375rem, 1.25rem + 0.9vw, 1.9375rem);
+  --t-2xl: clamp(1.75rem, 1.35rem + 1.9vw, 2.75rem);
+  /* Yon ustundagi sarlavha: ikki qatordan oshmasin */
+  --t-side: clamp(1.75rem, 1.6rem + 0.7vw, 2.125rem);
+  --t-3xl: clamp(2rem, 1.45rem + 2.7vw, 3.5rem);
+  --t-hero: clamp(2.125rem, 1.15rem + 4.35vw, 4.75rem);
 
   /* -------------------------------------------------------- harakat ----- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 140ms;
-  --dur: 260ms;
-  --dur-slow: 520ms;
+  --dur-fast: 120ms;
+  --dur: 240ms;
+  --dur-slow: 480ms;
 
   /* ---------------------------------------------------------- qatlam ---- */
-  --z-decor: 0;
   --z-body: 1;
-  --z-sticky: 40;
   --z-nav: 50;
   --z-modal: 100;
+
+  color-scheme: dark;
 }
 
-/* Yorug' rejim ATAYLAB yo'q: mahsulot (Mini App) to'q, o'yin muqovalari to'q
-   fonda yaxshi ko'rinadi va auditoriya kechqurun kiradi. Brauzerga ham shuni
-   aytamiz — shunda forma elementlari va scrollbar mos rangda chiziladi. */
-:root {
+/* =============================================================================
+   YERLAR — bo'lim o'z yerini tanlaydi, ichidagi komponent ranglarni shundan
+   oladi. Komponentning o'zida `.on-light` uchun alohida qoida yozilmaydi.
+   ========================================================================== */
+
+/* Binafsha: bosh ekran, sahifa boshi, yakuniy chaqiriq */
+.on-violet {
+  --bg: var(--brand);
+  --bg-rgb: var(--brand-rgb);
+  --surface: #4a17b0;
+  --surface-2: #6a31de;
+  --surface-solid: #4a17b0;
+  /* Och yer ichida ham turishi mumkin — matn rangi qaytadan beriladi */
+  --text: #ffffff;
+  --text-2: #e8dcff;
+  --text-3: #cdb8f8;
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.45);
+  --accent: var(--brand-bright);
+  --accent-rgb: 182, 146, 255;
+  --accent-ink: #ffffff;
+  --mint: #6ff0b4;
+  --rose: #ffb3c0;
+  background-color: var(--brand);
+  color: var(--text);
   color-scheme: dark;
+}
+
+/* Och: uzoq o'qiladigan joylar — savol-javob, sabablar, qo'llanmalar */
+.on-light {
+  --bg: var(--lavender);
+  --bg-rgb: 243, 237, 255;
+  --bg-sunken: #e6dbfd;
+  --surface: #ffffff;
+  --surface-2: #e9dfff;
+  --surface-solid: #ffffff;
+  --text: var(--ink);
+  --text-2: #4b3a70;
+  --text-3: #6b5a92;
+  --line: rgba(60, 19, 150, 0.16);
+  --line-strong: rgba(60, 19, 150, 0.36);
+  --accent: var(--brand);
+  --accent-rgb: var(--brand-rgb);
+  --accent-ink: var(--brand);
+  --mint: #0b7a4b;
+  --rose: #c0264a;
+  background-color: var(--lavender);
+  color: var(--text);
+  color-scheme: light;
+}
+
+/* Tanga: faqat ilova bo'limi */
+.on-coin {
+  --bg: var(--coin);
+  --bg-rgb: var(--coin-rgb);
+  --surface: #ffe07f;
+  --surface-2: #ffe9a6;
+  --surface-solid: #ffe07f;
+  --text: var(--ink);
+  --text-2: #43300a;
+  --text-3: #5f4610;
+  --line: rgba(22, 7, 47, 0.2);
+  --line-strong: rgba(22, 7, 47, 0.5);
+  --accent: var(--brand-deep);
+  --accent-rgb: 60, 19, 150;
+  --accent-ink: var(--brand-deep);
+  background-color: var(--coin);
+  color: var(--text);
+  color-scheme: light;
 }

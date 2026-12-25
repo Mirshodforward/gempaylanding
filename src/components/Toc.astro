@@ -1,0 +1,124 @@
+---
+/**
+ * Mundarija — maqola va hujjat sahifalarida.
+ *
+ * Kompyuterda chap ustunda yopishib turadi: 1400 so'zlik matnda o'quvchi doim
+ * qayerdaligini ko'radi. Telefonda matn ustidagi oddiy ro'yxat.
+ */
+interface Props {
+  title: string;
+  items: { id: string; text: string }[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<nav class="toc" aria-labelledby="toc-t">
+  <p class="toc__t" id="toc-t">{title}</p>
+  <ol class="toc__l">
+    {
+      items.map((i) => (
+        <li>
+          <a href={`#${i.id}`} data-toc={i.id}>{i.text}</a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .toc__t {
+    margin-bottom: var(--sp-3);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  .toc__l {
+    list-style: none;
+    font-size: var(--t-sm);
+    line-height: 1.45;
+  }
+
+  .toc__l a {
+    position: relative;
+    display: block;
+    padding: 7px 0 7px 18px;
+    color: var(--text-2);
+  }
+
+  /* Joriy bo'lim yonidagi engashgan belgi (JS pastda) */
+  .toc__l a::before {
+    content: "";
+    position: absolute;
+    inset: 7px auto 7px 3px;
+    width: 5px;
+    background: var(--line);
+    transform: skewX(var(--lean));
+    transition: background-color var(--dur) var(--ease);
+  }
+
+  .toc__l a:hover {
+    color: var(--text);
+  }
+
+  .toc__l a:hover::before {
+    background: var(--line-strong);
+  }
+
+  .toc__l a[aria-current="true"] {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .toc__l a[aria-current="true"]::before {
+    background: var(--accent);
+  }
+
+  @media (min-width: 1040px) {
+    .toc {
+      position: sticky;
+      top: calc(var(--hdr-h) + 24px);
+      max-height: calc(100dvh - var(--hdr-h) - 48px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Mundarijada joriy bo'limni belgilaydi.
+   *
+   * `IntersectionObserver` skroll hodisasidan afzal: u faqat sarlavha
+   * ekranga kirib-chiqqanda uyg'onadi, skroll tinglovchisi esa har kadrda
+   * ishlab, mobilda sezilarli jank beradi.
+   *
+   * Sarlavha ekranning yuqori uchdan birida bo'lganda «joriy» hisoblanadi
+   * (`rootMargin`) — shunda o'quvchi o'qiyotgan bo'lim belgilanadi, hali
+   * pastda turgani emas.
+   */
+  const links = document.querySelectorAll<HTMLAnchorElement>(".toc__l a[data-toc]");
+  if (links.length) {
+    const byId = new Map([...links].map((a) => [a.dataset.toc!, a]));
+    const heads = [...byId.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    let current: HTMLAnchorElement | null = null;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const next = byId.get(e.target.id);
+          if (!next || next === current) continue;
+          current?.removeAttribute("aria-current");
+          next.setAttribute("aria-current", "true");
+          current = next;
+        }
+      },
+      { rootMargin: "-88px 0px -66% 0px", threshold: 0 },
+    );
+    heads.forEach((h) => io.observe(h));
+  }
+</script>

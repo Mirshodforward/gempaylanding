@@ -8,31 +8,32 @@
  * Shu bois FAQPage sxemasi bilan mos keladi va «yashirin matn» jarimasi
  * yuzaga kelmaydi.
  */
-import SectionHead from "./SectionHead.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
-  eyebrow: string;
   title: string;
   lede?: string;
   items: { q: string; a: string }[];
   id?: string;
 }
 
-const { eyebrow, title, lede, items, id = "faq" } = Astro.props;
+const { title, lede, items, id = "faq" } = Astro.props;
 ---
 
-<section class="section" id={id}>
-  <div class="wrap">
-    <SectionHead eyebrow={eyebrow} title={title} lede={lede} center />
+<section class="section faq" id={id}>
+  <div class="wrap side">
+    <header>
+      <h2 class="lean">{title}</h2>
+      {lede && <p class="lede">{lede}</p>}
+    </header>
 
-    <div class="faq">
+    <div class="faq__list">
       {
         items.map((f, i) => (
           <details class="faq__i" name="faq" open={i === 0}>
             <summary class="faq__q">
               <span>{f.q}</span>
-              <Icon name="chevron-down" size={19} />
+              <Icon name="chevron-down" size={22} />
             </summary>
             <div class="faq__a"><p>{f.a}</p></div>
           </details>
@@ -43,40 +44,25 @@ const { eyebrow, title, lede, items, id = "faq" } = Astro.props;
 </section>
 
 <style>
-  .faq {
-    max-width: 800px;
-    margin-inline: auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-  }
-
   .faq__i {
-    border-radius: var(--r-md);
-    border: 1px solid var(--line);
-    background: var(--surface);
-    overflow: hidden;
-    transition: border-color var(--dur-fast) var(--ease);
+    border-top: 2px solid var(--line);
   }
 
-  .faq__i[open] {
-    border-color: rgba(var(--accent-rgb), 0.32);
-    background: var(--surface-2);
+  .faq__i:last-child {
+    border-bottom: 2px solid var(--line);
   }
 
   .faq__q {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--sp-4);
-    padding: 18px 20px;
+    gap: var(--sp-5);
+    padding-block: 18px;
+    font-size: var(--t-md);
+    font-weight: 700;
+    line-height: 1.4;
     cursor: pointer;
     list-style: none;
-    font-family: var(--font-display);
-    font-size: var(--t-base);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.4;
   }
 
   .faq__q::-webkit-details-marker {
@@ -85,20 +71,18 @@ const { eyebrow, title, lede, items, id = "faq" } = Astro.props;
 
   .faq__q :global(svg) {
     flex: none;
-    color: var(--text-3);
-    transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+    color: var(--accent);
+    transition: transform var(--dur) var(--ease);
   }
 
   .faq__i[open] .faq__q :global(svg) {
     transform: rotate(180deg);
-    color: var(--accent);
   }
 
   .faq__a {
-    padding: 0 20px 20px;
-    font-size: var(--t-sm);
-    color: var(--text-2);
+    max-width: 70ch;
+    padding-bottom: 22px;
     line-height: 1.7;
-    max-width: 72ch;
+    color: var(--text-2);
   }
 </style>

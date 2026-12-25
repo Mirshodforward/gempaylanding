@@ -1112,7 +1112,7 @@ export const GAME_CONTENT: GameContentMap = {
         },
         {
           "title": "So'mda to'lang",
-          "text": "UzCard, HUMO, Click или Uzum Bank orqali to'lov qilasiz. Olmos taxminan 2 daqiqada UID'ga tushadi, chek esa botda saqlanib qoladi."
+          "text": "UzCard, HUMO, Click yoki Uzum Bank orqali to'lov qilasiz. Olmos taxminan 2 daqiqada UID'ga tushadi, chek esa botda saqlanib qoladi."
         }
       ]
     },
@@ -1608,7 +1608,7 @@ export const GAME_CONTENT: GameContentMap = {
         },
         {
           "title": "Paketni tanlang va so'mda to'lang",
-          "text": "Olmos zinapoyasidan yoki pass mahsulotlaridan birini tanlab, UzCard, HUMO, Click или Uzum Bank orqali to'laysiz. Olmos taxminan 2 daqiqada hisobga tushadi."
+          "text": "Olmos zinapoyasidan yoki pass mahsulotlaridan birini tanlab, UzCard, HUMO, Click yoki Uzum Bank orqali to'laysiz. Olmos taxminan 2 daqiqada hisobga tushadi."
         }
       ]
     },
@@ -2103,7 +2103,7 @@ export const GAME_CONTENT: GameContentMap = {
         },
         {
           "title": "So'mda to'lang va UC ni kuting",
-          "text": "UzCard, HUMO, Click или Uzum Bank orqali to'laysiz. UC taxminan 2 daqiqada balansga tushadi; darhol ko'rinmasa, lobbini qayta oching."
+          "text": "UzCard, HUMO, Click yoki Uzum Bank orqali to'laysiz. UC taxminan 2 daqiqada balansga tushadi; darhol ko'rinmasa, lobbini qayta oching."
         }
       ]
     },

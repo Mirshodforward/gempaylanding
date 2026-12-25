@@ -43,7 +43,7 @@ const legal = legalNav(locale);
       <div class="ftr__brand">
         <Logo locale={locale} size={32} />
         <p class="ftr__tag">{c.footer.tagline}</p>
-        <a class="btn ftr__bot" href={botLinkFor()} target="_blank" rel="noopener">
+        <a class="btn btn--primary ftr__bot" href={botLinkFor()} target="_blank" rel="noopener">
           <Icon name="telegram" size={17} />
           {c.nav.cta}
         </a>
@@ -142,16 +142,19 @@ const legal = legalNav(locale);
   .ftr {
     position: relative;
     z-index: var(--z-body);
-    margin-top: var(--section-y);
-    padding-block: clamp(40px, 5vw, 64px) var(--sp-6);
-    border-top: 1px solid var(--line);
-    background: linear-gradient(to bottom, transparent, rgba(var(--brand-rgb), 0.05));
+    padding-block: clamp(44px, 5.4vw, 72px) var(--sp-6);
+    background: var(--ink);
+    color: var(--text);
   }
 
   .ftr__top {
     display: grid;
     gap: clamp(28px, 4vw, 48px);
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ftr__brand {
+    grid-column: 1 / -1;
   }
 
   /* O'rta ekranda brend butun qatorni oladi, to'rtta ustun esa 2×2 bo'lib
@@ -192,17 +195,12 @@ const legal = legalNav(locale);
   }
 
   .ftr__bot {
-    padding: 11px 20px;
+    margin-left: 4px;
   }
 
   .ftr__h {
-    font-family: var(--font-display);
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    margin-bottom: var(--sp-4);
+    font-size: 1.0625rem;
+    margin-bottom: 14px;
   }
 
   .ftr__list {
@@ -213,19 +211,21 @@ const legal = legalNav(locale);
   }
 
   .ftr__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
     font-size: var(--t-sm);
     color: var(--text-2);
     transition: color var(--dur-fast) var(--ease);
   }
 
   .ftr__link:hover {
-    color: var(--accent-ink);
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .ftr__link :global(svg) {
+    display: inline-block;
+    margin-left: 5px;
+    vertical-align: -1px;
     opacity: 0.5;
   }
 
@@ -246,6 +246,5 @@ const legal = legalNav(locale);
 
   .ftr__disclaimer {
     max-width: 78ch;
-    opacity: 0.78;
   }
 </style>

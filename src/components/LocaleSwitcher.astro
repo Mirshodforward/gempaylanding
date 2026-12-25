@@ -73,24 +73,16 @@ const { locale, path, available = LOCALES, fallbackPath = "" } = Astro.props;
     gap: 6px;
     height: 42px;
     padding-inline: 12px;
-    border-radius: var(--r-sm);
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--text-2);
-    font-size: var(--t-xs);
+    color: #fff;
+    font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
     list-style: none;
-    transition: color var(--dur-fast) var(--ease);
   }
 
   /* Safari `<summary>` uchun o'z markerini chizadi */
   .lang__btn::-webkit-details-marker {
     display: none;
-  }
-
-  .lang__btn:hover {
-    color: var(--text);
   }
 
   .lang__list {
@@ -101,7 +93,6 @@ const { locale, path, available = LOCALES, fallbackPath = "" } = Astro.props;
     padding: 6px;
     list-style: none;
     background: var(--surface-solid);
-    border: 1px solid var(--line);
     border-radius: var(--r-md);
     box-shadow: var(--lift);
     z-index: var(--z-nav);

@@ -27,7 +27,8 @@ const UA =
 const KEEP = new Set(["latin", "latin-ext", "cyrillic"]);
 
 const FAMILIES = [
-  { family: "Unbounded", axis: "wght@500..800", file: "unbounded" },
+  // GemPay ilovasining o'z shrifti (SIL OFL). Bitta qalinligi bor — o'q yo'q.
+  { family: "Russo One", axis: "", file: "russo-one" },
   { family: "Manrope", axis: "wght@400..800", file: "manrope" },
 ];
 
@@ -55,7 +56,7 @@ const blocks = [
 ];
 
 for (const f of FAMILIES) {
-  const css = await fetch(`https://fonts.googleapis.com/css2?family=${f.family}:${f.axis}&display=swap`, {
+  const css = await fetch(`https://fonts.googleapis.com/css2?family=${f.family.replaceAll(" ", "+")}${f.axis ? `:${f.axis}` : ""}&display=swap`, {
     headers: { "User-Agent": UA },
   }).then((r) => r.text());
 

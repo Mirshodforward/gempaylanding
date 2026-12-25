@@ -1,0 +1,243 @@
+---
+/**
+ * Sahifa boshidagi rasm: bitta ochiq taxta va yonida yopiqlari.
+ *
+ * Bosh sahifadagi «o'yin tanlash» qatorining davomi — tanlangan o'yin ochiq,
+ * keyingilari binafsha tusda kutib turadi. O'yin sahifasida yopiq taxtalar
+ * haqiqiy havola: noto'g'ri o'yinga kirib qolgan odam bir bosishda o'tadi.
+ * Maqola va mahsulot sahifasida ular rasmsiz taxta, xolos.
+ *
+ * Rasm ataylab ekranning yarmini egallamaydi: o'yin ikonalarining asl o'lchami
+ * 512 px, undan kattasi xira ko'rinadi.
+ */
+import { Picture, Image } from "astro:assets";
+import { panelImage } from "../lib/gameImages";
+import { artVars, panelCrop } from "../lib/panelCrop";
+import type { ArticleArt } from "../lib/articleArt";
+import type { Game } from "../data/games";
+import { localePath, type Locale } from "../data/site";
+
+interface Props {
+  art: ArticleArt;
+  alt: string;
+  locale: Locale;
+  /** Yonidagi yopiq taxtalar — boshqa o'yinlar */
+  others?: Game[];
+}
+
+const { art, alt, locale, others = [] } = Astro.props;
+const { fade, zoom = 1 } = art.kind === "panel" ? panelCrop(art.slug) : {};
+/** Yozuvi rasm o'rtasida: telefonda ham so'nish kerak bo'ladi */
+const mid = Boolean(fade) && zoom > 1;
+---
+
+<div class="hart">
+  <div
+    class:list={["hart__open", fade && "has-fade", mid && "is-mid"]}
+    style={fade && `--fade-from:${fade[0]}%;--fade-to:${fade[1]}%`}
+  >
+    {
+      art.kind === "panel" ? (
+        <Picture
+          src={art.src}
+          formats={["avif"]}
+          fallbackFormat="webp"
+          widths={[360, 560, 880]}
+          sizes="(min-width: 900px) 560px, 78vw"
+          alt={alt}
+          loading="eager"
+          fetchpriority="high"
+          class="art hart__img"
+          style={artVars(art.slug)}
+        />
+      ) : (
+        <Image
+          src={art.src}
+          alt={alt}
+          width={236}
+          densities={[1]}
+          loading="eager"
+          class:list={["hart__mark", art.icon && "is-icon"]}
+        />
+      )
+    }
+  </div>
+
+  {
+    others.length
+      ? others.map((g) => {
+          const img = panelImage(g.slug);
+          const { ink } = panelCrop(g.slug);
+          return (
+            <a
+              class="hart__shut"
+              href={localePath(locale, `oyinlar/${g.slug}`)}
+              aria-label={g.title}
+              style={ink && `--shut-ink:${ink}%`}
+            >
+              {img && (
+                <Image
+                  src={img}
+                  alt=""
+                  width={440}
+                  densities={[1]}
+                  loading="lazy"
+                  class="art hart__img"
+                  style={artVars(g.slug)}
+                />
+              )}
+              <span class="hart__name" aria-hidden="true">{g.title}</span>
+            </a>
+          );
+        })
+      : [0, 1, 2].map(() => <span class="hart__shut" aria-hidden="true" />)
+  }
+</div>
+
+<style>
+  .hart {
+    /* Burchak ochadigan bo'shliqni yopish uchun: rasm eni ≈ taxta + 0.2·h */
+    --h: 176px;
+    display: flex;
+    gap: 7px;
+    height: var(--h);
+  }
+
+  .hart__open,
+  .hart__shut {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--brand-deep);
+    transform: skewX(var(--lean));
+  }
+
+  .hart__open {
+    flex: 0 0 62%;
+  }
+
+  .hart__shut {
+    flex: 1 1 0;
+    min-width: 0;
+    color: #fff;
+  }
+
+  .hart__shut:nth-child(n + 4) {
+    display: none;
+  }
+
+  .hart :global(.hart__img) {
+    left: calc(var(--h) * -0.1);
+    width: calc(100% + var(--h) * 0.2);
+  }
+
+  .hart__shut :global(.hart__img) {
+    --zoom: var(--tall);
+  }
+
+  .hart :global(.hart__mark) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    height: min(66%, 270px);
+    transform: translate(-50%, -50%) skewX(calc(var(--lean) * -1));
+  }
+
+  .hart :global(.hart__mark.is-icon) {
+    height: min(58%, 208px);
+    border-radius: 21%;
+  }
+
+  /* Rasmsiz taxta — faqat ritm uchun */
+  span.hart__shut {
+    background: #4a17b0;
+  }
+
+  /* Yopiq taxta binafshaga bo'yaladi, ustiga kelganda o'z rangiga qaytadi */
+  a.hart__shut::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #8d62ff;
+    mix-blend-mode: multiply;
+    opacity: 0.86;
+    transition: opacity var(--dur) var(--ease);
+  }
+
+  a.hart__shut:hover::before,
+  a.hart__shut:focus-visible::before {
+    opacity: 0;
+  }
+
+  a.hart__shut::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(0deg, #22084f var(--shut-ink, 10%), rgba(34, 8, 79, 0) max(82%, var(--shut-ink, 0%) + 26%));
+  }
+
+  .hart__name {
+    position: absolute;
+    z-index: 2;
+    bottom: 14px;
+    left: 50%;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+  }
+
+  /* Telefonda taxta past: rasmning yuqori uchdan ikki qismi ko'rinadi va
+     yozuv faqat o'rtada turgan o'yinda (Call of Duty) chiqib qoladi */
+  .hart__open.is-mid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #3c1396 28%, rgba(60, 19, 150, 0) 50%);
+  }
+
+  @media (min-width: 900px) {
+    .hart {
+      --h: 580px;
+      gap: 8px;
+      height: 100%;
+    }
+
+    .hart__open :global(.hart__img) {
+      --zoom: var(--tall);
+    }
+
+    .hart__open {
+      flex-basis: clamp(290px, 27vw, 420px);
+    }
+
+    .hart__shut:nth-child(n + 4) {
+      display: block;
+    }
+
+    .hart__name {
+      bottom: 26px;
+      font-size: clamp(0.9375rem, 1.25vw, 1.1875rem);
+    }
+
+    /* Yuqorida: sarlavha panelidagi oq matn och rasm ustida yo'qolmasin.
+       Pastda (`has-fade`): ikonadagi o'yin logotipi yarmidan kesilib qolardi */
+    .hart__open::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(var(--brand-rgb), 0.96) 12px, rgba(var(--brand-rgb), 0) 150px);
+    }
+
+    .hart__open.has-fade::after {
+      background:
+        linear-gradient(180deg, rgba(var(--brand-rgb), 0.96) 12px, rgba(var(--brand-rgb), 0) 150px),
+        linear-gradient(0deg, #3c1396 var(--fade-from), rgba(60, 19, 150, 0) var(--fade-to));
+    }
+  }
+</style>

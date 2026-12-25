@@ -8,18 +8,20 @@
  * shuningdek mavzu klasterlarini aniq ko'rsatadi — bu Google uchun
  * mavzuiy avtoritet signali.
  */
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
-import Aurora from "../Aurora.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
 import Cta from "../CTA.astro";
-import Breadcrumbs from "../Breadcrumbs.astro";
+import PageHead from "../PageHead.astro";
 import ArticleCard from "../ArticleCard.astro";
 import AnswerBox from "../AnswerBox.astro";
 
-import { t } from "../../i18n/ui";
+import { t, fill } from "../../i18n/ui";
 import { articlesFor } from "../../data/blog";
 import { CATALOG } from "../../data/games";
+import { panelImage } from "../../lib/gameImages";
+import { panelFocusWide } from "../../lib/panelCrop";
 import type { Locale } from "../../data/site";
 import { absoluteUrl, localePath } from "../../data/site";
 import {
@@ -47,6 +49,12 @@ const groups = CATALOG.map((g) => ({
 
 /** Hech qaysi o'yinga bog'lanmagan (umumiy) maqolalar */
 const general = posts.filter((p) => !p.game);
+
+/** Sahifa boshidagi sakrash havolalari — guruhlar bilan bir tartibda */
+const jumps = [
+  ...groups.map(({ game }) => ({ id: game.slug, name: game.title })),
+  ...(general.length ? [{ id: "umumiy", name: c.blog.generalTitle }] : []),
+];
 
 const META = {
   uz: {
@@ -124,63 +132,78 @@ const schema = graph(
   noindex={posts.length === 0}
   schema={schema}
 >
-  <Aurora />
   <Header locale={locale} path={path} />
 
   <main id="main">
-    <div class="wrap">
-      <Breadcrumbs items={crumbs} locale={locale} />
+    <PageHead locale={locale} crumbs={crumbs} title={c.blog.title} lede={c.blog.lede}>
+      {/* 90 dan ortiq maqola bor — o'yinini tanlab, darhol o'sha guruhga tushadi */}
+      {
+        jumps.length > 1 && (
+          <nav class="bjump" aria-label={c.blog.title}>
+            {jumps.map((j) => <a href={`#${j.id}`}>{j.name}</a>)}
+          </nav>
+        )
+      }
+    </PageHead>
 
-      <header class="bhead">
-        <h1>{c.blog.title}</h1>
-        <p class="lede">{c.blog.lede}</p>
-      </header>
-
-      <AnswerBox title={c.blog.answerTitle} text={META.answer} />
-    </div>
-
-    {
-      posts.length === 0 && (
+    <div class="on-light read">
+      <section class="section">
         <div class="wrap">
-          <p class="bempty">{c.blog.lede}</p>
+          <AnswerBox title={c.blog.answerTitle} text={META.answer} />
         </div>
-      )
-    }
+      </section>
 
-    {
-      general.length > 0 && (
-        <section class="section bsec">
+      {
+        posts.length === 0 && (
           <div class="wrap">
-            {/* Umumiy va Telegram maqolalari — o'yin guruhlari bilan bir xil
-                sarlavha ritmida, aks holda ular sahifada «egasiz» turardi. */}
-            <div class="bsec__head">
-              <h2 class="bsec__t">{c.blog.generalTitle}</h2>
-            </div>
-            <div class="bgrid">
-              {general.map((a) => <ArticleCard article={a} locale={locale} />)}
-            </div>
+            <p class="para">{c.blog.lede}</p>
           </div>
-        </section>
-      )
-    }
+        )
+      }
 
-    {
-      groups.map(({ game, posts: gp }) => (
-        <section class="section bsec" style={`--a:${game.accent}`}>
-          <div class="wrap">
-            <div class="bsec__head">
-              <h2 class="bsec__t">{game.title}</h2>
-              <a class="bsec__link" href={localePath(locale, `oyinlar/${game.slug}`)}>
-                {game.unit[locale]}
-              </a>
+      {
+        groups.map(({ game, posts: gp }) => (
+          <section class="section" id={game.slug}>
+            <div class="wrap side">
+              <header class="bgroup__head">
+                <a class="slant bgroup__art" href={localePath(locale, `oyinlar/${game.slug}`)} tabindex="-1" aria-hidden="true">
+                  <Image
+                    src={panelImage(game.slug)!}
+                    alt=""
+                    width={440}
+                    densities={[1]}
+                    loading="lazy"
+                    style={`object-position:${panelFocusWide(game.slug)}`}
+                  />
+                </a>
+                <h2 class="lean">{game.title}</h2>
+                <a class="link" href={localePath(locale, `oyinlar/${game.slug}`)}>
+                  {fill(c.games.topupOf, { unit: game.unit[locale] })}
+                </a>
+              </header>
+              <div class="bgroup__list">
+                {gp.map((a) => <ArticleCard article={a} locale={locale} />)}
+              </div>
             </div>
-            <div class="bgrid">
-              {gp.map((a) => <ArticleCard article={a} locale={locale} />)}
+          </section>
+        ))
+      }
+
+      {
+        general.length > 0 && (
+          <section class="section" id="umumiy">
+            <div class="wrap side">
+              <header class="bgroup__head">
+                <h2 class="lean">{c.blog.generalTitle}</h2>
+              </header>
+              <div class="bgroup__list">
+                {general.map((a) => <ArticleCard article={a} locale={locale} />)}
+              </div>
             </div>
-          </div>
-        </section>
-      ))
-    }
+          </section>
+        )
+      }
+    </div>
 
     <Cta locale={locale} />
   </main>
@@ -189,60 +212,53 @@ const schema = graph(
 </Layout>
 
 <style>
-  .bhead {
-    position: relative;
-    z-index: var(--z-body);
+  .bjump {
     display: flex;
-    flex-direction: column;
-    gap: var(--sp-4);
-    padding-block: clamp(24px, 4vw, 44px) clamp(20px, 3vw, 32px);
-    max-width: 46ch;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: var(--sp-2) 0 0 5px;
   }
 
-  /* Bo'limlar ro'yxati zich bo'lsin — o'nta o'yin guruhi bor */
-  .bsec {
-    padding-block: clamp(28px, 3.5vw, 44px);
-  }
-
-  .bsec__head {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-3);
-    margin-bottom: var(--sp-5);
-  }
-
-  .bsec__t {
-    font-size: var(--t-lg);
-  }
-
-  .bsec__link {
-    padding: 5px 12px;
-    border-radius: var(--r-pill);
-    background: color-mix(in srgb, var(--a) 14%, transparent);
-    border: 1px solid color-mix(in srgb, var(--a) 32%, transparent);
-    color: var(--a);
-    font-size: var(--t-xs);
+  .bjump a {
+    padding: 8px 16px 9px;
+    border-radius: var(--r-sm);
+    background: var(--brand-deep);
     font-weight: 700;
+    font-size: var(--t-sm);
+    line-height: 1.3;
+    transform: skewX(var(--lean));
+    transition: background-color var(--dur-fast) var(--ease);
   }
 
-  @supports not (color: color-mix(in srgb, red 50%, blue)) {
-    .bsec__link {
-      background: var(--surface-2);
-      border-color: var(--line);
-      color: var(--text-2);
+  .bjump a:hover {
+    background: var(--ink);
+  }
+
+  .bgroup__art {
+    width: min(100% - 14px, 300px);
+    height: 148px;
+    margin: 0 0 var(--sp-2) 12px;
+  }
+
+  .bgroup__list {
+    display: grid;
+    align-content: start;
+    column-gap: clamp(28px, 4vw, 56px);
+  }
+
+  /* Ikki ustunda har qator o'z chizig'i bilan boshlanadi */
+  @media (min-width: 760px) {
+    .bgroup__list {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
-  .bgrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: var(--sp-3);
-  }
-
-  .bempty {
-    position: relative;
-    z-index: var(--z-body);
-    padding: var(--sp-7) 0;
-    color: var(--text-3);
+  /* Uzun ro'yxat yonida guruh nomi ko'rinib turadi */
+  @media (min-width: 1040px) {
+    .bgroup__head {
+      position: sticky;
+      top: calc(var(--hdr-h) + 24px);
+      align-self: start;
+    }
   }
 </style>

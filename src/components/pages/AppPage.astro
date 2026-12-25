@@ -16,18 +16,18 @@
  * iOS: `IOS_AVAILABLE` false bo'lsa sahifa buni ochiq yozadi va Mini App'ga
  * yo'naltiradi. "Tez orada" degan va'da berilmaydi — sana ma'lum emas.
  */
+import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
-import Aurora from "../Aurora.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
 import Icon from "../Icon.astro";
 import AnswerBox from "../AnswerBox.astro";
 import Breadcrumbs from "../Breadcrumbs.astro";
-import PhoneMock from "../PhoneMock.astro";
 import Faq from "../FAQ.astro";
 
 import { t } from "../../i18n/ui";
 import { ANDROID_APP, IOS_AVAILABLE } from "../../data/app";
+import { appScreen } from "../../lib/appImages";
 import { CATALOG } from "../../data/games";
 import {
   SITE_URL,
@@ -68,7 +68,7 @@ const COPY = {
       `O'yin hisobi va Steam hamyonini so'mda to'ldirish uchun Android ilovasi. ` +
       `${gameCount} ta xizmat, Telegram orqali kirish, parolsiz. Play Store'da emas — ` +
       `APK to'g'ridan-to'g'ri shu yerdan olinadi.`,
-    mockAlt: "GemPay ilovasining bosh ekrani: o'yinlar katalogi va yetkazish muddati",
+    mockAlt: "GemPay do'konining bosh sahifasi telefonda",
     answer:
       `GemPay Android ilovasi — o'yin hisobini so'mda to'ldirish uchun. Unda ${gameCount} ta o'yin va ` +
       `Steam hamyoni bor. Ilova Play Store'da emas: APK'ni shu sahifadan yuklab olasiz va bir marta ` +
@@ -185,7 +185,7 @@ const COPY = {
       `Приложение для Android: пополнение игрового счёта и кошелька Steam в сумах. ` +
       `${gameCount} сервисов, вход через Telegram, без пароля. В Play Store его нет — ` +
       `APK скачивается напрямую отсюда.`,
-    mockAlt: "Главный экран приложения GemPay: каталог игр и время зачисления",
+    mockAlt: "Главная страница магазина GemPay на телефоне",
     answer:
       `Android-приложение GemPay — пополнение игрового счёта в сумах. В нём ${gameCount} игр и кошелёк ` +
       `Steam. Приложения нет в Play Store: APK скачивается с этой страницы, один раз выдаётся ` +
@@ -301,7 +301,7 @@ const COPY = {
       `The Android app for topping up game accounts and Steam wallets in Uzbek som. ` +
       `${gameCount} services, sign-in through Telegram, no password. It is not on the Play ` +
       `Store — the APK comes straight from here.`,
-    mockAlt: "The GemPay app home screen: the game catalog and delivery times",
+    mockAlt: "GemPay store home page on a phone",
     answer:
       `The GemPay Android app tops up game accounts in Uzbek som. It covers ${gameCount} games and the ` +
       `Steam wallet. The app is not on the Play Store: you download the APK from this page and grant ` +
@@ -452,480 +452,251 @@ const schema = graph(
   image="/og/default.png"
   schema={schema}
 >
-  <Aurora />
-  <Header locale={locale} path={path} />
+  <Header locale={locale} path={path} solid />
 
   <main id="main">
-    <div class="wrap">
-      <Breadcrumbs items={crumbs} locale={locale} />
+    {/* Yer sariq — bosh sahifadagi ilova bo'limining davomi. Yuklab olish
+        tugmasi birinchi ekranda: sahifaning butun maqsadi shu. */}
+    <header class="ahead on-coin">
+      <div class="wrap">
+        <Breadcrumbs items={crumbs} locale={locale} />
 
-      {/* Qahramon bloki: chapda nima ekani va yuklab olish, o'ngda
-          ilovaning o'zi. Tugma birinchi ekranda, aylantirmasdan
-          ko'rinishi kerak — sahifaning butun maqsadi shu. */}
-      <section class="ahero">
-        <div class="ahero__text">
-          <p class="ahero__badge">
-            <Icon name="shield-check" size={15} />
-            {copy.official}
-          </p>
+        <div class="ahead__in">
+          <div class="ahead__txt">
+            <h1 class="lean">{copy.h1}</h1>
+            <p class="lede">{copy.lede}</p>
 
-          <h1 class="ahero__h1">{copy.h1}</h1>
-          <p class="ahero__lede">{copy.lede}</p>
+            <div class="acts">
+              <a class="btn btn--primary btn--lg" href={app.url} rel="nofollow" download>
+                <Icon name="download" size={20} />
+                {copy.dlTitle}
+              </a>
+            </div>
 
-          <a class="btn btn--primary ahero__btn" href={app.url} rel="nofollow" download>
-            <Icon name="download" size={19} />
-            {copy.dlTitle}
-            <span class="ahero__size">{app.sizeMb} MB</span>
-          </a>
+            <dl class="facts">
+              {
+                copy.specs.map((sp) => (
+                  <>
+                    <dt>{sp.k}</dt>
+                    <dd>{sp.v}</dd>
+                  </>
+                ))
+              }
+            </dl>
 
-          <dl class="ahero__specs">
-            {
-              copy.specs.map((sp) => (
-                <div class="ahero__spec">
-                  <dt>{sp.k}</dt>
-                  <dd>{sp.v}</dd>
-                </div>
-              ))
-            }
-          </dl>
+            <p class="ahead__note">
+              <Icon name="shield-check" size={20} />
+              <span>
+                <strong>{copy.official}.</strong> {copy.officialNote}
+              </span>
+            </p>
+          </div>
 
-          <p class="ahero__warn">
-            <Icon name="alert-triangle" size={15} />
-            <span>{copy.officialNote}</span>
-          </p>
+          <Image
+            src={appScreen("katta", locale)}
+            alt={copy.mockAlt}
+            widths={[420, 640, 880]}
+            sizes="(min-width: 900px) 440px, 280px"
+            loading="eager"
+            class="ahead__phone"
+          />
         </div>
+      </div>
+    </header>
 
-        <div class="ahero__vis">
-          <PhoneMock locale={locale} alt={copy.mockAlt} />
+    <div class="on-light read">
+      <section class="section">
+        <div class="wrap">
+          <AnswerBox title={c.blog.answerTitle} text={copy.answer} />
         </div>
       </section>
-
-      <AnswerBox title={c.blog.answerTitle} text={copy.answer} />
 
       {/* iOS holati — ochiq aytiladi, "tez orada" va'dasiz */}
       {
         !IOS_AVAILABLE && (
-          <section class="ios">
-            <span class="ios__ic"><Icon name="smartphone" size={20} /></span>
-            <div>
-              <h2 class="ios__h">{copy.iosTitle}</h2>
-              <p class="ios__p">{copy.iosText}</p>
-              <a class="ios__cta" href={BOT_URL} target="_blank" rel="noopener">
-                <Icon name="telegram" size={16} />
-                {copy.iosCta}
-                <Icon name="external-link" size={13} />
-              </a>
+          <section class="section">
+            <div class="wrap side">
+              <header>
+                <h2 class="lean">{copy.iosTitle}</h2>
+              </header>
+              <div>
+                <p class="para">{copy.iosText}</p>
+                <a class="link aios" href={BOT_URL} target="_blank" rel="noopener">
+                  <Icon name="telegram" size={18} />
+                  {copy.iosCta}
+                </a>
+              </div>
             </div>
           </section>
         )
       }
 
-      <h2 class="ih2">{copy.featTitle}</h2>
-      <div class="feats">
-        {
-          copy.features.map((f) => (
-            <article class="feat">
-              <span class="feat__ic"><Icon name={f.icon as any} size={20} /></span>
-              <h3 class="feat__h">{f.h}</h3>
-              <p class="feat__p">{f.p}</p>
-            </article>
-          ))
-        }
-      </div>
+      <section class="section">
+        <div class="wrap side">
+          <header>
+            <h2 class="lean">{copy.featTitle}</h2>
+          </header>
+          <ul class="points">
+            {
+              copy.features.map((f) => (
+                <li>
+                  <span class="points__ic"><Icon name={f.icon as any} size={22} /></span>
+                  <h3 class="points__t">{f.h}</h3>
+                  <p class="points__d">{f.p}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
 
-      <h2 class="ih2">{copy.installTitle}</h2>
-      <ol class="steps">
-        {copy.steps.map((s) => <li class="step">{s}</li>)}
-      </ol>
-      <p class="note">
-        <Icon name="shield-check" size={15} />
-        <span>{copy.installNote}</span>
-      </p>
+      <section class="section">
+        <div class="wrap side">
+          <header>
+            <h2 class="lean">{copy.installTitle}</h2>
+          </header>
+          <div class="astack">
+            <ol class="numlist">
+              {copy.steps.map((s) => <li>{s}</li>)}
+            </ol>
+            <div class="note is-calm">
+              <Icon name="shield-check" size={20} />
+              <p>{copy.installNote}</p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <h2 class="ih2">{copy.verifyTitle}</h2>
-      <p class="vtext">{copy.verifyText}</p>
-      <div class="hash">
-        <span class="hash__k">SHA-256</span>
-        <code class="hash__v">{app.sha256}</code>
-      </div>
-      <div class="hash">
-        <span class="hash__k">{copy.verifySigner}</span>
-        <code class="hash__v">{app.signerDn}</code>
-      </div>
+      <section class="section">
+        <div class="wrap side">
+          <header>
+            <h2 class="lean">{copy.verifyTitle}</h2>
+          </header>
+          <div class="astack">
+            <p class="para">{copy.verifyText}</p>
+            <dl class="hash">
+              <dt>SHA-256</dt>
+              <dd>{app.sha256}</dd>
+              <dt>{copy.verifySigner}</dt>
+              <dd>{app.signerDn}</dd>
+            </dl>
+            <div class="alinks">
+              <a class="link" href={SUPPORT_URL} target="_blank" rel="noopener">{c.footer.support}</a>
+              <a class="link" href={localePath(locale, "oyinlar")}>{c.games.all}</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <nav class="ilinks" aria-label={c.footer.colHelp}>
-        <a class="alink" href={SUPPORT_URL} target="_blank" rel="noopener">
-          <Icon name="headset" size={17} />
-          {c.footer.support}
-          <Icon name="external-link" size={13} />
-        </a>
-        <a class="alink" href={localePath(locale, "oyinlar")}>
-          <Icon name="gamepad" size={17} />
-          {c.games.all}
-          <Icon name="chevron-right" size={13} />
-        </a>
-      </nav>
+      <Faq title={c.faq.title} items={[...copy.faq]} id="faq" />
     </div>
-
-    <Faq eyebrow={c.faq.eyebrow} title={c.faq.title} items={[...copy.faq]} id="faq" />
   </main>
 
   <Footer locale={locale} />
 </Layout>
 
 <style>
-  /* --- qahramon bloki ------------------------------------------------ */
-
-  .ahero {
+  .ahead {
     position: relative;
-    z-index: var(--z-body);
-    display: grid;
-    gap: clamp(28px, 5vw, 48px);
-    align-items: center;
-    padding-block: clamp(22px, 4vw, 44px) clamp(28px, 4vw, 48px);
+    overflow: hidden;
   }
 
-  /* Ikki ustun faqat telefon ramkasi matnni siqib qo'ymaydigan
-     kenglikdan boshlanadi. Undan torida u matn OSTIDA turadi —
-     yonma-yon tiqilgan ramka o'qishni ham, tugmani ham buzardi. */
+  .ahead__in {
+    display: grid;
+    gap: clamp(28px, 5vw, 72px);
+    padding-top: clamp(20px, 3vw, 40px);
+  }
+
+  .ahead__txt {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--sp-5);
+  }
+
+  .ahead__txt .lede {
+    margin-top: calc(var(--sp-2) * -1);
+  }
+
+  .ahead__note {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    max-width: 58ch;
+    padding-top: var(--sp-5);
+    border-top: 2px solid var(--line);
+    font-size: var(--t-sm);
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .ahead__note strong {
+    color: var(--text);
+  }
+
+  .ahead__note :global(svg) {
+    margin-top: 1px;
+    color: var(--text);
+  }
+
+  /* Telefon bo'limning pastki chetidan chiqib turadi */
+  .ahead :global(.ahead__phone) {
+    width: min(70vw, 280px);
+    height: auto;
+    justify-self: center;
+    margin-bottom: -150px;
+  }
+
   @media (min-width: 900px) {
-    .ahero {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    .ahead__in {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+      align-items: start;
+    }
+
+    .ahead__txt {
+      padding-bottom: clamp(48px, 5vw, 72px);
+    }
+
+    .ahead :global(.ahead__phone) {
+      width: 100%;
+      margin-top: -40px;
+      margin-bottom: -260px;
     }
   }
 
-  .ahero__text {
-    min-width: 0;
+  /* ------------------------------------------------------------------------ */
+
+  .aios {
+    margin-top: var(--sp-5);
   }
 
-  .ahero__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: 6px 14px 6px 11px;
-    margin-bottom: var(--sp-4);
-    border-radius: var(--r-pill);
-    font-size: var(--t-sm);
-    font-weight: 700;
-    color: var(--mint);
-    background: rgba(var(--brand-rgb), 0.1);
-    border: 1px solid rgba(var(--brand-rgb), 0.28);
-  }
-
-  .ahero__h1 {
-    font-size: var(--t-3xl);
-    line-height: 1.08;
-    margin-bottom: var(--sp-4);
-  }
-
-  .ahero__lede {
-    font-size: var(--t-lg);
-    line-height: 1.6;
-    color: var(--text-2);
-    max-width: 46ch;
-  }
-
-  .ahero__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-3);
-    margin-top: clamp(20px, 3vw, 30px);
-    padding: 16px 26px;
-    font-size: var(--t-md);
-  }
-
-  /* Tor ekranda tugma butun kenglikni egallaydi va uzun matn ikonani
-     siqib, uni nuqtaga aylantirib qo'yardi — SVG sukut bo'yicha
-     `flex-shrink: 1`. Ikonka ham, hajm nishoni ham qisqarmaydi. */
-  .ahero__btn :global(svg),
-  .ahero__size {
-    flex: none;
-  }
-
-  .ahero__size {
-    padding: 3px 9px;
-    border-radius: var(--r-pill);
-    font-size: var(--t-xs);
-    font-weight: 700;
-    background: rgba(0, 0, 0, 0.22);
-  }
-
-  /* Versiya, hajm, Android — tugma ostida, qaror uchun kerakli
-     ma'lumot bir qarashda ko'rinsin. */
-  .ahero__specs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-3) clamp(18px, 3vw, 32px);
-    margin-top: clamp(20px, 3vw, 28px);
-    padding-top: var(--sp-4);
-    border-top: 1px solid var(--line);
-  }
-
-  .ahero__spec dt {
-    font-size: var(--t-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-3);
-  }
-
-  .ahero__spec dd {
-    margin: 2px 0 0;
-    font-size: var(--t-base);
-    font-weight: 700;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .ahero__warn {
-    display: flex;
-    gap: var(--sp-2);
-    margin-top: var(--sp-4);
-    font-size: var(--t-sm);
-    line-height: 1.6;
-    color: var(--text-2);
-    max-width: 52ch;
-  }
-
-  .ahero__warn :global(svg) {
-    flex: none;
-    margin-top: 3px;
-    color: var(--gold);
-  }
-
-  .ahero__vis {
-    display: flex;
-    justify-content: center;
-    min-width: 0;
-  }
-
-  .ih2 {
-
-    position: relative;
-    z-index: var(--z-body);
-    font-size: var(--t-lg);
-    margin-top: clamp(36px, 5vw, 60px);
-    margin-bottom: var(--sp-4);
-  }
-
-  /* ---------------------------------------------------------- yuklab olish */
-
-  .ios {
-    position: relative;
-    z-index: var(--z-body);
-    display: flex;
-    gap: var(--sp-4);
-    margin-top: var(--sp-4);
-    padding: clamp(16px, 2.5vw, 22px);
-    border-radius: var(--r-md);
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-
-  .ios__ic {
+  .astack {
     display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    flex: none;
-    border-radius: var(--r-md);
-    background: rgba(var(--brand-rgb), 0.14);
-    border: 1px solid rgba(var(--brand-rgb), 0.22);
-    color: var(--brand-bright);
-  }
-
-  .ios__h {
-    font-size: var(--t-base);
-    margin-bottom: var(--sp-2);
-  }
-
-  .ios__p {
-    font-size: var(--t-sm);
-    color: var(--text-2);
-    line-height: 1.7;
-  }
-
-  .ios__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    margin-top: var(--sp-3);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    color: var(--accent);
-  }
-
-  /* -------------------------------------------------------------- xossalar */
-
-  .feats {
-    position: relative;
-    z-index: var(--z-body);
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: var(--sp-4);
-  }
-
-  .feat {
-    padding: clamp(16px, 2.5vw, 22px);
-    border-radius: var(--r-md);
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-
-  .feat__ic {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--r-sm);
-    background: linear-gradient(140deg, rgba(var(--brand-rgb), 0.22), rgba(var(--cyan-rgb), 0.1));
-    border: 1px solid rgba(var(--brand-rgb), 0.24);
-    color: var(--brand-bright);
-    margin-bottom: var(--sp-3);
-  }
-
-  .feat__h {
-    font-size: var(--t-base);
-    margin-bottom: var(--sp-2);
-  }
-
-  .feat__p {
-    font-size: var(--t-sm);
-    color: var(--text-2);
-    line-height: 1.7;
-  }
-
-  /* --------------------------------------------------------------- qadamlar */
-
-  .steps {
-    position: relative;
-    z-index: var(--z-body);
-    max-width: 74ch;
-    /* Raqamni O'ZIMIZ chizamiz (`.step::before`), shuning uchun brauzerning
-       o'z markeri o'chiriladi — aks holda har qator «1. ①» bo'lib ikki
-       marta raqamlanadi. */
-    list-style: none;
-    padding-left: 0;
-    counter-reset: step;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-3);
-  }
-
-  .step {
-    position: relative;
-    padding-left: 42px;
-    font-size: var(--t-base);
-    color: var(--text-2);
-    line-height: 1.75;
-    counter-increment: step;
-  }
-
-  .step::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 1px;
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    font-size: var(--t-xs);
-    font-weight: 700;
-    color: var(--brand-bright);
-    background: rgba(var(--brand-rgb), 0.16);
-    border: 1px solid rgba(var(--brand-rgb), 0.26);
-  }
-
-  .note {
-    position: relative;
-    z-index: var(--z-body);
-    display: flex;
-    gap: var(--sp-2);
-    max-width: 74ch;
-    margin-top: var(--sp-4);
-    font-size: var(--t-sm);
-    color: var(--text-3);
-    line-height: 1.7;
-  }
-
-  .note :global(svg) {
-    flex: none;
-    margin-top: 3px;
-    color: var(--accent);
-  }
-
-  /* --------------------------------------------------------------- tekshiruv */
-
-  .vtext {
-    position: relative;
-    z-index: var(--z-body);
-    max-width: 74ch;
-    font-size: var(--t-base);
-    color: var(--text-2);
-    line-height: 1.75;
+    align-content: start;
+    gap: var(--sp-5);
   }
 
   .hash {
-    position: relative;
-    z-index: var(--z-body);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--sp-2) var(--sp-3);
-    margin-top: var(--sp-3);
-    padding: 12px 14px;
-    border-radius: var(--r-sm);
-    background: var(--surface);
-    border: 1px solid var(--line);
+    display: grid;
+    gap: 4px;
+    font-size: var(--t-sm);
   }
 
-  .hash__k {
-    font-size: var(--t-xs);
+  .hash dt {
     font-weight: 700;
-    color: var(--text-3);
-    letter-spacing: 0.04em;
   }
 
-  .hash__v {
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: var(--t-xs);
+  .hash dd {
+    margin-bottom: var(--sp-3);
+    font-family: var(--font-mono);
+    line-height: 1.6;
     color: var(--text-2);
     overflow-wrap: anywhere;
   }
 
-  /* ------------------------------------------------------------------ links */
-
-  .ilinks {
-    position: relative;
-    z-index: var(--z-body);
+  .alinks {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-2);
-    margin-top: clamp(32px, 5vw, 52px);
-  }
-
-  .alink {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: 11px 18px;
-    border-radius: var(--r-pill);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    transition:
-      border-color var(--dur-fast) var(--ease),
-      transform var(--dur-fast) var(--ease);
-  }
-
-  .alink:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-strong);
-  }
-
-  .alink :global(svg:first-child) {
-    color: var(--accent);
+    gap: 14px 28px;
   }
 </style>

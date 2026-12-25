@@ -1,0 +1,152 @@
+---
+/**
+ * Ichki sahifaning boshi: yo'l ko'rsatkich, H1, izoh va (bo'lsa) rasm.
+ *
+ * Bosh sahifadagi bosh ekranning davomi: o'sha binafsha yer, o'sha burchak.
+ * O'yin sahifasida o'ngdagi taxta bosh sahifada tanlangan taxtaning
+ * kattalashgani — o'quvchi «o'z o'yinimga kirdim» deb o'qiydi.
+ *
+ * Uyalar:
+ *   · `art`  — rasm (`HeadArt`). Kompyuterda o'ng yarmida, telefonda sarlavha
+ *              ustida turadi
+ *   · `meta` — sarlavhadan oldingi qator (maqola sanasi, hujjat sanasi)
+ *   · asosiy — izohdan keyin: tugma, faktlar
+ */
+import Breadcrumbs from "./Breadcrumbs.astro";
+import type { Crumb } from "../lib/seo";
+import type { Locale } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+  /** Uzun sarlavha (maqola, hujjat) tik turadi — engashgan uch qator o'qilmaydi */
+  upright?: boolean;
+}
+
+const { locale, title, lede, crumbs, upright = false } = Astro.props;
+const hasArt = Astro.slots.has("art");
+---
+
+<header class:list={["phead", "on-violet", hasArt && "has-art"]}>
+  {!hasArt && <span class="phead__shard phead__shard--a" aria-hidden="true" />}
+  {!hasArt && <span class="phead__shard phead__shard--b" aria-hidden="true" />}
+
+  {
+    crumbs && (
+      <div class="wrap">
+        <Breadcrumbs items={crumbs} locale={locale} />
+      </div>
+    )
+  }
+
+  {
+    hasArt && (
+      <div class="phead__art">
+        <slot name="art" />
+      </div>
+    )
+  }
+
+  <div class="wrap phead__in">
+    <div class="phead__txt">
+      <slot name="meta" />
+      <h1 class:list={["phead__h", upright ? "is-upright" : "lean"]}>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+  </div>
+</header>
+
+<style>
+  .phead {
+    position: relative;
+    overflow: hidden;
+    /* Sarlavha paneli shu yerning ustida turadi */
+    margin-top: calc(var(--hdr-h) * -1);
+    padding-top: var(--hdr-h);
+  }
+
+  .phead__shard {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: #6428dc;
+    transform: skewX(var(--lean));
+  }
+
+  .phead__shard--a {
+    right: 26%;
+    width: 9%;
+  }
+
+  .phead__shard--b {
+    right: -12%;
+    width: 34%;
+  }
+
+  .phead__in {
+    position: relative;
+    padding-block: clamp(20px, 3vw, 40px) clamp(34px, 4.6vw, 64px);
+  }
+
+  .phead__txt {
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-4);
+    max-width: 46rem;
+  }
+
+  .phead__h {
+    font-size: var(--t-3xl);
+  }
+
+  /* Maqola va hujjat sarlavhasi uzun: kichikroq va tik */
+  .phead__h.is-upright {
+    max-width: 24ch;
+    font-size: clamp(1.75rem, 1.35rem + 1.75vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  /* --------------------------------------------- telefon: rasm sarlavha ustida */
+
+  .phead__art {
+    /* O'ngdagi taxtalar ekrandan chiqib turadi — qator davom etayotgandek */
+    margin: 14px -22px 6px calc(var(--gutter) + 16px);
+  }
+
+  .phead.has-art .phead__in {
+    padding-top: var(--sp-4);
+  }
+
+  .phead__txt :global(.facts) {
+    margin-top: var(--sp-1);
+  }
+
+  /* --------------------------------------------- kompyuter: rasm o'ng yarmida */
+
+  @media (min-width: 900px) {
+    .phead__art {
+      position: absolute;
+      inset: -1px -56px -1px calc(50% + 74px);
+      margin: 0;
+    }
+
+    .phead.has-art .phead__in {
+      display: grid;
+      align-content: center;
+      min-height: clamp(360px, 32vw, 460px);
+      padding-block: clamp(20px, 2.4vw, 34px) clamp(40px, 4.4vw, 64px);
+    }
+
+    .phead.has-art .phead__txt {
+      max-width: min(51%, 36rem);
+    }
+
+    /* Yo'l ko'rsatkich ham matn ustunida qoladi, rasm ustiga chiqmaydi */
+    .phead.has-art :global(.crumbs__list) {
+      max-width: 52%;
+    }
+  }
+</style>

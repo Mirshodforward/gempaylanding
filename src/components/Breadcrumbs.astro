@@ -49,8 +49,8 @@ const { items, locale } = Astro.props;
   }
 
   .crumbs__list {
+    /* Bir qator: uzun maqola nomi oxirida uch nuqta bilan qisqaradi */
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 4px;
     list-style: none;
@@ -61,6 +61,11 @@ const { items, locale } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    flex: none;
+  }
+
+  .crumbs__i:last-child {
+    flex: 0 1 auto;
     min-width: 0;
   }
 
@@ -81,10 +86,8 @@ const { items, locale } = Astro.props;
   .crumbs__cur {
     color: var(--text-2);
     font-weight: 600;
-    /* Uzun o'yin nomi mobil ekranda qatorni buzmasin */
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 60vw;
   }
 </style>

@@ -83,7 +83,7 @@ channels.push({
           target={ch.external ? "_blank" : undefined}
           rel={ch.external ? "noopener" : undefined}
         >
-          <span class="chan__ic"><Icon name={ch.icon} size={20} /></span>
+          <span class="chan__ic"><Icon name={ch.icon} size={22} /></span>
           <span class="chan__body">
             <span class="chan__label">{ch.label}</span>
             <span class="chan__value">{ch.value}</span>
@@ -97,66 +97,57 @@ channels.push({
 
 <style>
   .chans {
-    display: grid;
-    gap: var(--sp-3);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    list-style: none;
-    padding: 0;
     margin-block: var(--sp-5);
+    list-style: none;
   }
 
   .chan {
-    display: flex;
-    gap: var(--sp-3);
-    height: 100%;
-    padding: var(--sp-4);
-    border-radius: var(--r-md);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition:
-      border-color var(--dur-fast) var(--ease),
-      transform var(--dur-fast) var(--ease);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0 16px 5px;
+    border-top: 1px solid var(--line);
   }
 
-  .chan:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-strong);
+  .chans li:last-child .chan {
+    border-bottom: 1px solid var(--line);
   }
 
   .chan__ic {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    flex: none;
-    border-radius: var(--r-sm);
-    background: linear-gradient(140deg, rgba(var(--brand-rgb), 0.22), rgba(var(--cyan-rgb), 0.1));
-    border: 1px solid rgba(var(--brand-rgb), 0.24);
-    color: var(--brand-bright);
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-md);
+    background: var(--brand);
+    color: #fff;
+    transform: skewX(var(--lean));
   }
 
   .chan__body {
     display: grid;
-    gap: 2px;
+    gap: 1px;
     min-width: 0;
   }
 
-  .chan__label {
-    font-size: var(--t-xs);
-    color: var(--text-3);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  .chan__label,
+  .chan__note {
+    font-size: var(--t-sm);
+    line-height: 1.5;
+    color: var(--text-2);
   }
 
   .chan__value {
-    font-size: var(--t-base);
+    font-size: var(--t-md);
     font-weight: 700;
-    color: var(--text);
+    line-height: 1.4;
     overflow-wrap: anywhere;
   }
 
-  .chan__note {
-    font-size: var(--t-sm);
-    color: var(--text-2);
+  .chan:hover .chan__value {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 </style>

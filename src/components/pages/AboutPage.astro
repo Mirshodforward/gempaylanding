@@ -13,12 +13,11 @@
  * sahifa ko'proq ishonch qozonadi.
  */
 import Layout from "../../layouts/Layout.astro";
-import Aurora from "../Aurora.astro";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
 import Icon from "../Icon.astro";
 import AnswerBox from "../AnswerBox.astro";
-import Breadcrumbs from "../Breadcrumbs.astro";
+import PageHead from "../PageHead.astro";
 import Cta from "../CTA.astro";
 import Faq from "../FAQ.astro";
 
@@ -359,53 +358,42 @@ const schema = graph(
   image="/og/default.png"
   schema={schema}
 >
-  <Aurora />
   <Header locale={locale} path={path} />
 
   <main id="main">
-    <div class="wrap">
-      <Breadcrumbs items={crumbs} locale={locale} />
+    <PageHead locale={locale} crumbs={crumbs} title={COPY.h1} />
 
-      <header class="ahead">
-        <h1>{COPY.h1}</h1>
-      </header>
+    <div class="on-light read">
+      <section class="section">
+        <div class="wrap">
+          <AnswerBox title={c.blog.answerTitle} text={COPY.answer} />
+        </div>
+      </section>
 
-      <AnswerBox title={c.blog.answerTitle} text={COPY.answer} />
-
-      <div class="asecs">
-        {
-          COPY.sections.map((s) => (
-            <section class="asec">
-              <span class="asec__ic"><Icon name={s.icon as any} size={20} /></span>
-              <div class="asec__body">
-                <h2 class="asec__h">{s.h}</h2>
-                {s.p.map((para) => <p class="asec__p">{para}</p>)}
-              </div>
-            </section>
-          ))
-        }
+      <div class="section">
+        <div class="wrap asecs">
+          {
+            COPY.sections.map((s) => (
+              <section class="side">
+                <header class="asec__head">
+                  <span class="points__ic"><Icon name={s.icon as any} size={22} /></span>
+                  <h2 class="lean">{s.h}</h2>
+                </header>
+                <div>{s.p.map((para) => <p class="para">{para}</p>)}</div>
+              </section>
+            ))
+          }
+        </div>
       </div>
 
-      <nav class="alinks" aria-label={c.footer.colHelp}>
-        <a class="alink" href={SUPPORT_URL} target="_blank" rel="noopener">
-          <Icon name="headset" size={17} />
-          {c.footer.support}
-          <Icon name="external-link" size={13} />
-        </a>
-        <a class="alink" href={STARSPAYMEE_URL} target="_blank" rel="noopener">
-          <Icon name="sparkles" size={17} />
-          {c.footer.ecosystem}
-          <Icon name="external-link" size={13} />
-        </a>
-        <a class="alink" href={localePath(locale, "oyinlar")}>
-          <Icon name="gamepad" size={17} />
-          {c.games.all}
-          <Icon name="chevron-right" size={13} />
-        </a>
-      </nav>
-    </div>
+      <Faq title={c.faq.title} items={COPY.faq} id="faq" />
 
-    <Faq eyebrow={c.faq.eyebrow} title={c.faq.title} items={COPY.faq} id="faq" />
+      <div class="wrap alinks">
+        <a class="link" href={SUPPORT_URL} target="_blank" rel="noopener">{c.footer.support}</a>
+        <a class="link" href={STARSPAYMEE_URL} target="_blank" rel="noopener">{c.footer.ecosystem}</a>
+        <a class="link" href={localePath(locale, "oyinlar")}>{c.games.all}</a>
+      </div>
+    </div>
 
     <Cta locale={locale} />
   </main>
@@ -414,88 +402,29 @@ const schema = graph(
 </Layout>
 
 <style>
-  .ahead {
-    position: relative;
-    z-index: var(--z-body);
-    padding-block: clamp(24px, 4vw, 44px) clamp(20px, 3vw, 32px);
-  }
-
   .asecs {
-    position: relative;
-    z-index: var(--z-body);
-    display: flex;
-    flex-direction: column;
-    gap: clamp(24px, 3.5vw, 40px);
-    margin-top: clamp(32px, 5vw, 56px);
-    max-width: 74ch;
-  }
-
-  .asec {
-    display: flex;
-    gap: var(--sp-4);
-  }
-
-  .asec__ic {
     display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    flex: none;
-    border-radius: var(--r-md);
-    background: linear-gradient(140deg, rgba(var(--brand-rgb), 0.22), rgba(var(--cyan-rgb), 0.1));
-    border: 1px solid rgba(var(--brand-rgb), 0.24);
-    color: var(--brand-bright);
+    gap: clamp(40px, 4.4vw, 64px);
   }
 
-  .asec__h {
-    font-size: var(--t-md);
-    margin-bottom: var(--sp-3);
+  .asec__head {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: 18px;
   }
 
-  .asec__p {
-    font-size: var(--t-base);
-    color: var(--text-2);
-    line-height: 1.75;
+  .asec__head .points__ic {
+    margin-left: 4px;
   }
 
-  .asec__p + .asec__p {
-    margin-top: var(--sp-3);
+  .asec__head h2 {
+    align-self: center;
   }
 
   .alinks {
-    position: relative;
-    z-index: var(--z-body);
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-2);
-    margin-top: clamp(32px, 5vw, 52px);
-  }
-
-  .alink {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-2);
-    padding: 11px 18px;
-    border-radius: var(--r-pill);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    font-size: var(--t-sm);
-    font-weight: 600;
-    transition:
-      border-color var(--dur-fast) var(--ease),
-      transform var(--dur-fast) var(--ease);
-  }
-
-  .alink:hover {
-    transform: translateY(-2px);
-    border-color: var(--line-strong);
-  }
-
-  .alink :global(svg:first-child) {
-    color: var(--accent);
-  }
-
-  .alink :global(svg:last-child) {
-    opacity: 0.5;
+    gap: 14px 28px;
+    padding-block: clamp(12px, 2vw, 24px) clamp(32px, 4vw, 56px);
   }
 </style>

@@ -1,23 +1,19 @@
 /**
- * O'yin muqovalari — `src/assets/games/` dan.
+ * O'yin rasmlari — `src/assets/panels/` (880×880, burchaklari to'la).
  *
- * `import.meta.glob` bilan olinadi, chunki fayllar `games.ts` dagi ro'yxatga
- * qarab dinamik tanlanadi. `eager: true` — build vaqtida hal bo'ladi, ya'ni
- * brauzerga hech qanday qo'shimcha JS ketmaydi.
+ * `src/assets/games/` dagi asl ikonalardan farqi: yumaloq burchaksiz, chetigacha
+ * to'la rasm. Engashgan taxta rasmni qirqib ko'rsatadi, ikonaning yumaloq
+ * burchagi u yerda oq uchburchak bo'lib chiqib qolardi.
  *
- * Bu rasmlar `<Image>` orqali ishlatilgani uchun Astro ularni avtomatik
- * webp/avif ga o'giradi, kerakli o'lchamda kesadi va nomiga content-hash
- * qo'yadi (ya'ni abadiy keshlanadi).
+ * `import.meta.glob` + `eager: true` — ro'yxat build vaqtida hal bo'ladi,
+ * brauzerga JS ketmaydi. O'lcham va formatni (`avif`/`webp`) Astro o'zi yasaydi.
  */
-
 import type { ImageMetadata } from "astro";
 
-const modules = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/games/*.{png,jpg,jpeg,webp}",
-  { eager: true },
-);
+const modules = import.meta.glob<{ default: ImageMetadata }>("../assets/panels/*.webp", {
+  eager: true,
+});
 
-/** `{ "pubg-mobile": ImageMetadata, ... }` */
 const BY_SLUG: Record<string, ImageMetadata> = Object.fromEntries(
   Object.entries(modules).map(([path, mod]) => [
     path.split("/").pop()!.replace(/\.\w+$/, ""),
@@ -25,6 +21,6 @@ const BY_SLUG: Record<string, ImageMetadata> = Object.fromEntries(
   ]),
 );
 
-export function gameImage(slug: string): ImageMetadata | undefined {
+export function panelImage(slug: string): ImageMetadata | undefined {
   return BY_SLUG[slug];
 }

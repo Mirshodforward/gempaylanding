@@ -1,150 +1,202 @@
 ---
 /**
- * Bosh sahifadagi ilova chizig'i — APK'ga to'g'ridan-to'g'ri yo'l.
+ * Bosh sahifadagi ilova bo'limi — sahifadagi yagona tanga sariq yer.
  *
- * NEGA TEPADA: ilova Play Store'da yo'q, ya'ni uni qidiruvdan topib
- * bo'lmaydi. Agar havola faqat futerda tursa, mijoz uning borligini
- * bilmay ketadi. Shuning uchun u hero'dan keyin, katalogdan OLDIN —
- * sahifaning birinchi ekranidan keyingi ilk blok.
+ * NEGA BUNCHALIK YORQIN: ilova Play Store'da yo'q, ya'ni uni qidiruvdan
+ * topib bo'lmaydi. Bo'lim ko'zga tashlanmasa, mijoz uning borligini bilmay
+ * ketadi.
  *
- * Ikki tugma ataylab: birinchisi faylni darhol yuklaydi (asosiy harakat),
- * ikkinchisi sahifaga olib boradi — o'rnatish yo'riqnomasi, nazorat
- * summasi va iOS holati o'sha yerda. Faylni bosishdan oldin o'qib
- * ko'rmoqchi bo'lgan odamni majburlamaymiz.
+ * Ikki yo'l ochiq aytiladi: Android'da APK, iPhone'da Telegram. iOS ilovasi
+ * yo'q va bo'limda uni bor deb o'ylatadigan narsa ham yo'q.
+ *
+ * QR kod faqat kompyuterda: u yerdagi odam faylni telefoniga olishi kerak.
+ * Kod `https://www.gempay.uz/ilova` ga olib boradi (o'zgarmas manzil), shuning
+ * uchun tayyor chizma sifatida turadi — kutubxona ham, tashqi so'rov ham yo'q.
  */
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
-import { t } from "../i18n/ui";
+import { appScreen } from "../lib/appImages";
 import { ANDROID_APP } from "../data/app";
-import { localePath, type Locale } from "../data/site";
+import { botLinkFor, localePath, type Locale } from "../data/site";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const c = t(locale);
 const app = ANDROID_APP;
+const mb = locale === "en" ? String(app.sizeMb) : String(app.sizeMb).replace(".", ",");
 
-const COPY = {
+const QR_SIZE = 29;
+const QR_PATH =
+  "M0 0h7v1h-7zM9 0h4v1h-4zM14 0h1v1h-1zM17 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h3v1h-3zM17 1h1v1h-1zM19 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h2v1h-2zM15 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h6v1h-6zM16 4h5v1h-5zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM12 5h1v1h-1zM14 5h6v1h-6zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM12 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h3v1h-3zM16 8h2v1h-2zM19 8h1v1h-1zM24 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM9 9h5v1h-5zM15 9h2v1h-2zM20 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h4v1h-4zM6 10h2v1h-2zM10 10h2v1h-2zM14 10h4v1h-4zM21 10h2v1h-2zM26 10h3v1h-3zM1 11h2v1h-2zM4 11h1v1h-1zM9 11h2v1h-2zM12 11h3v1h-3zM16 11h5v1h-5zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM10 12h1v1h-1zM14 12h2v1h-2zM17 12h1v1h-1zM21 12h2v1h-2zM25 12h1v1h-1zM27 12h2v1h-2zM1 13h4v1h-4zM8 13h2v1h-2zM11 13h2v1h-2zM14 13h2v1h-2zM17 13h2v1h-2zM20 13h4v1h-4zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h3v1h-3zM5 14h2v1h-2zM9 14h2v1h-2zM13 14h1v1h-1zM17 14h1v1h-1zM20 14h4v1h-4zM25 14h1v1h-1zM27 14h2v1h-2zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM5 16h2v1h-2zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h2v1h-2zM19 16h5v1h-5zM25 16h1v1h-1zM27 16h2v1h-2zM1 17h5v1h-5zM8 17h1v1h-1zM13 17h1v1h-1zM15 17h3v1h-3zM21 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h2v1h-2zM6 18h2v1h-2zM10 18h2v1h-2zM14 18h3v1h-3zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM27 18h2v1h-2zM1 19h3v1h-3zM5 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM13 19h2v1h-2zM16 19h4v1h-4zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h2v1h-2zM6 20h5v1h-5zM12 20h1v1h-1zM14 20h2v1h-2zM18 20h7v1h-7zM8 21h2v1h-2zM14 21h2v1h-2zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM9 22h5v1h-5zM17 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h3v1h-3zM15 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h3v1h-3zM16 24h1v1h-1zM20 24h5v1h-5zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h2v1h-2zM15 25h3v1h-3zM24 25h1v1h-1zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h1v1h-1zM15 26h2v1h-2zM18 26h1v1h-1zM20 26h2v1h-2zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h6v1h-6zM16 27h6v1h-6zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h3v1h-3zM18 28h3v1h-3zM22 28h4v1h-4zM27 28h2v1h-2z";
+
+const copy = {
   uz: {
-    badge: "Android",
     title: "GemPay ilovasi",
-    lede: `To'qqizta o'yin va Steam — telefoningizda. APK ${app.sizeMb} MB, Android ${app.minAndroid}+.`,
+    lede: "To'qqizta o'yin va Steam bitta ilovada. Telegram orqali kirasiz: parol ham, ro'yxatdan o'tish ham yo'q.",
     dl: "APK yuklab olish",
-    more: "Batafsil",
+    meta: `Android ${app.minAndroid} va undan yangi, ${mb} MB`,
+    more: "O'rnatish tartibi",
+    ios: "iPhone'da ilova kerak emas: GemPay Telegram ichida ochiladi.",
+    iosCta: "Telegram'da ochish",
+    qr: "Telefoningiz kamerasini tuting: ilova sahifasi ochiladi",
+    alt: "GemPay do'konining bosh sahifasi telefonda",
   },
   ru: {
-    badge: "Android",
     title: "Приложение GemPay",
-    lede: `Девять игр и Steam — на вашем телефоне. APK ${app.sizeMb} МБ, Android ${app.minAndroid}+.`,
+    lede: "Девять игр и Steam в одном приложении. Вход через Telegram: без пароля и регистрации.",
     dl: "Скачать APK",
-    more: "Подробнее",
+    meta: `Android ${app.minAndroid} и новее, ${mb} МБ`,
+    more: "Как установить",
+    ios: "На iPhone приложение не нужно: GemPay открывается внутри Telegram.",
+    iosCta: "Открыть в Telegram",
+    qr: "Наведите камеру телефона: откроется страница приложения",
+    alt: "Главная страница магазина GemPay на телефоне",
   },
   en: {
-    badge: "Android",
     title: "GemPay app",
-    lede: `Nine games and Steam on your phone. APK ${app.sizeMb} MB, Android ${app.minAndroid}+.`,
+    lede: "Nine games and Steam in one app. You sign in with Telegram: no password, no registration.",
     dl: "Download APK",
-    more: "Details",
+    meta: `Android ${app.minAndroid} or newer, ${mb} MB`,
+    more: "How to install",
+    ios: "On iPhone you don't need an app: GemPay opens inside Telegram.",
+    iosCta: "Open in Telegram",
+    qr: "Point your phone camera here to open the app page",
+    alt: "GemPay store home page on a phone",
   },
-} as const;
-
-const copy = COPY[locale];
+}[locale];
 ---
 
-<section class="wrap" aria-labelledby="app-strip-h">
-  <div class="strip">
-    <span class="strip__ic"><Icon name="smartphone" size={22} /></span>
+<section class="app on-coin" aria-labelledby="app-strip-h">
+  <div class="wrap app__in">
+    <div class="app__txt">
+      <h2 class="lean app__h" id="app-strip-h">{copy.title}</h2>
+      <p class="app__lede">{copy.lede}</p>
 
-    <div class="strip__txt">
-      <span class="strip__badge">{copy.badge}</span>
-      <h2 class="strip__h" id="app-strip-h">{copy.title}</h2>
-      <p class="strip__p">{copy.lede}</p>
+      <div class="acts app__acts">
+        <a class="btn btn--primary btn--lg" href={app.url} rel="nofollow" download>
+          <Icon name="download" size={20} />
+          {copy.dl}
+        </a>
+        <a class="link" href={localePath(locale, "ilova")}>{copy.more}</a>
+      </div>
+      <p class="app__meta">{copy.meta}</p>
+
+      <p class="app__ios">
+        {copy.ios}{" "}
+        <a class="link" href={botLinkFor()} target="_blank" rel="noopener">{copy.iosCta}</a>
+      </p>
+
+      <div class="app__qr">
+        <svg viewBox={`-2 -2 ${QR_SIZE + 4} ${QR_SIZE + 4}`} width="116" height="116" role="img" aria-label="QR">
+          <rect x="-2" y="-2" width={QR_SIZE + 4} height={QR_SIZE + 4} fill="#fff"></rect>
+          <path d={QR_PATH} fill="#16072f" shape-rendering="crispEdges"></path>
+        </svg>
+        <span>{copy.qr}</span>
+      </div>
     </div>
 
-    <div class="strip__acts">
-      <a class="btn btn--primary" href={app.url} rel="nofollow" download>
-        <Icon name="download" size={17} />
-        {copy.dl}
-      </a>
-      <a class="strip__more" href={localePath(locale, "ilova")}>
-        {copy.more}
-        <Icon name="chevron-right" size={14} />
-      </a>
-    </div>
+    <Image
+      src={appScreen("katta", locale)}
+      alt={copy.alt}
+      widths={[420, 640, 880]}
+      sizes="(min-width: 900px) 440px, 300px"
+      loading="lazy"
+      class="app__phone"
+    />
   </div>
 </section>
 
 <style>
-  .strip {
+  .app {
     position: relative;
-    z-index: var(--z-body);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-4) clamp(18px, 3vw, 32px);
-    margin-top: clamp(28px, 4vw, 44px);
-    padding: clamp(18px, 2.6vw, 26px);
-    border-radius: var(--r-lg);
-    background: linear-gradient(140deg, rgba(var(--brand-rgb), 0.16), rgba(var(--cyan-rgb), 0.07));
-    border: 1px solid rgba(var(--brand-rgb), 0.28);
+    overflow: hidden;
   }
 
-  .strip__ic {
+  .app__in {
     display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    flex: none;
-    border-radius: var(--r-md);
-    background: rgba(var(--brand-rgb), 0.18);
-    border: 1px solid rgba(var(--brand-rgb), 0.26);
-    color: var(--brand-bright);
+    gap: clamp(28px, 5vw, 72px);
+    padding-top: clamp(44px, 6vw, 88px);
   }
 
-  .strip__txt {
-    flex: 1 1 240px;
-    min-width: 0;
+  .app__h {
+    font-size: var(--t-3xl);
   }
 
-  .strip__badge {
-    display: inline-block;
-    margin-bottom: 6px;
-    padding: 2px 9px;
-    border-radius: var(--r-pill);
-    font-size: var(--t-xs);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--brand-bright);
-    background: rgba(var(--brand-rgb), 0.16);
-    border: 1px solid rgba(var(--brand-rgb), 0.24);
-  }
-
-  .strip__h {
+  .app__lede {
+    max-width: 44ch;
+    margin-top: var(--sp-4);
     font-size: var(--t-md);
-    margin-bottom: 4px;
-  }
-
-  .strip__p {
-    font-size: var(--t-sm);
+    line-height: 1.55;
     color: var(--text-2);
-    line-height: 1.65;
   }
 
-  .strip__acts {
-    flex: 0 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-3);
+  .app__acts {
+    margin-top: clamp(24px, 3vw, 34px);
   }
 
-  .strip__more {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+  .app__meta {
+    margin-top: 18px;
     font-size: var(--t-sm);
     font-weight: 600;
-    color: var(--accent);
+  }
+
+  .app__ios {
+    max-width: 46ch;
+    margin-top: clamp(20px, 2.6vw, 30px);
+    padding-top: clamp(18px, 2.2vw, 24px);
+    border-top: 2px solid var(--line);
+    font-size: var(--t-base);
+    line-height: 1.7;
+  }
+
+  .app__ios .link {
+    display: inline;
+  }
+
+  .app__qr {
+    display: none;
+  }
+
+  /* Telefon bo'limning pastki chetidan chiqib turadi */
+  .app :global(.app__phone) {
+    width: min(74vw, 300px);
+    height: auto;
+    justify-self: center;
+    margin-bottom: -96px;
+  }
+
+  @media (min-width: 900px) {
+    .app__in {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+      align-items: start;
+    }
+
+    .app__txt {
+      padding-bottom: clamp(56px, 6vw, 88px);
+    }
+
+    .app :global(.app__phone) {
+      width: 100%;
+      margin-top: -28px;
+      margin-bottom: -170px;
+    }
+
+    .app__qr {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      max-width: 380px;
+      margin-top: 30px;
+      font-size: var(--t-sm);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .app__qr svg {
+      flex: none;
+      border-radius: var(--r-md);
+    }
   }
 </style>

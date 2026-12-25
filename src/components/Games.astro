@@ -1,10 +1,24 @@
 ---
-/** Katalog — 9 o'yin + Steam. Sahifadagi asosiy konversiya nuqtasi. */
-import SectionHead from "./SectionHead.astro";
-import GameCard from "./GameCard.astro";
-import { CATALOG } from "../data/games";
+/**
+ * O'yin tanlash — sahifaning markaziy elementi.
+ *
+ * KONSEPT: jang o'yinlaridagi «qahramon tanlash» ekrani. O'nta taxta yonma-yon
+ * turadi, bittasi ochiq. Ustiga kelgan taxta ochilib, nima kerakligi va
+ * qancha vaqt ketishini aytadi. Hammasi CSS bilan, JS yo'q.
+ *
+ * Telefonda ustiga kelish yo'q, shuning uchun taxtalar ikki ustunli qatorga
+ * aylanadi: o'nta o'yinning hammasi nomi bilan birdaniga ko'rinadi.
+ *
+ * Har taxta — haqiqiy havola (`/oyinlar/<slug>`): qidiruv boti ham, klaviatura
+ * ham yetib boradi.
+ */
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import { CATALOG, etaText } from "../data/games";
+import { panelImage } from "../lib/gameImages";
+import { artVars, panelCrop } from "../lib/panelCrop";
 import { t } from "../i18n/ui";
-import type { Locale } from "../data/site";
+import { localePath, type Locale } from "../data/site";
 
 interface Props {
   locale: Locale;
@@ -14,31 +28,286 @@ const { locale } = Astro.props;
 const c = t(locale);
 ---
 
-<section class="section" id="oyinlar">
-  <div class="wrap">
-    <SectionHead eyebrow={c.games.eyebrow} title={c.games.title} lede={c.games.lede} center />
-
-    <div class="ggrid">
-      {
-        CATALOG.map((g, i) => (
-          <div class="rise" style={`--i:${i}`}>
-            {/* Birinchi qator birinchi ekranda ko'rinishi mumkin — LCP
-                nishoni bo'lgani uchun kechiktirilmaydi */}
-            <GameCard game={g} locale={locale} index={i} eager={i < 5} />
-          </div>
-        ))
-      }
-    </div>
+<section class="pick" id="oyinlar" aria-labelledby="pick-h">
+  <div class="wrap pick__head">
+    <h2 class="pick__h" id="pick-h">{c.games.title}</h2>
+    <a class="link pick__all" href={localePath(locale, "oyinlar")}>
+      {c.games.all}
+      <Icon name="chevron-right" size={16} />
+    </a>
   </div>
+
+  <ul class="select">
+    {
+      CATALOG.map((g, i) => {
+        const img = panelImage(g.slug);
+        const need = g.serverLabel
+          ? `${g.idLabel[locale]}, ${g.serverLabel[locale]}`
+          : g.idLabel[locale];
+        return (
+          <li class="panel" style={`--veil-to:${panelCrop(g.slug).ink ?? 0}%`}>
+            <a class="panel__a" href={localePath(locale, `oyinlar/${g.slug}`)}>
+              {img && (
+                <Picture
+                  src={img}
+                  formats={["avif"]}
+                  fallbackFormat="webp"
+                  widths={[220, 440, 660, 880]}
+                  sizes="(min-width: 900px) 520px, 210px"
+                  alt=""
+                  loading={i < 4 ? "eager" : "lazy"}
+                  decoding="async"
+                  class="art panel__img"
+                  style={artVars(g.slug)}
+                />
+              )}
+              <span class="panel__side">
+                <span class="panel__name">{g.title}</span>
+                <span class="panel__unit">{g.unit[locale]}</span>
+              </span>
+              <span class="panel__open" aria-hidden="true">
+                <span class="panel__title">{g.title}</span>
+                <span class="panel__facts">
+                  <span>{c.game.needLabel}</span>
+                  <b>{need}</b>
+                  <span>{c.game.etaLabel}</span>
+                  <b>{etaText(g.etaMinutes, locale)}</b>
+                </span>
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
 </section>
 
 <style>
-  .ggrid {
+  /* Ro'yxatdan o'tgan xossa — gradient ham silliq o'zgaradi */
+  @property --veil {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+  }
+
+  .pick {
+    position: relative;
+    padding-bottom: clamp(36px, 4vw, 56px);
+  }
+
+  .pick__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px var(--sp-5);
+    margin-bottom: var(--sp-4);
+  }
+
+  .pick__h {
+    font-size: var(--t-lg);
+  }
+
+  .pick__all {
+    font-size: var(--t-sm);
+  }
+
+  /* ------------------------------------------------ telefon: ikki ustun --- */
+
+  .select {
     display: grid;
-    /* `auto-fill` + `minmax` — media query'siz moslashadi: 360px da 2 ustun,
-       planshetda 3-4, keng ekranda 5. Har bir sinish nuqtasini qo'lda
-       yozishdan ko'ra ishonchliroq. */
-    grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 19vw, 196px), 1fr));
-    gap: clamp(10px, 1.6vw, 18px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    /* Taxtalar engashgani uchun chetlari ekran chetidan bir oz ichkarida */
+    padding-inline: calc(var(--gutter) + 7px);
+    list-style: none;
+  }
+
+  .panel {
+    --on: 0;
+    position: relative;
+    height: 84px;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--brand-deep);
+    transform: skewX(var(--lean));
+  }
+
+  .panel__a {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: #fff;
+  }
+
+  .panel :global(.panel__img) {
+    --zoom: var(--tile);
+    right: -10px;
+    width: 62%;
+  }
+
+  /* Matn osti: chapdan to'q, o'ngda rasm ochiq */
+  .panel__a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #3c1396 45%, rgba(60, 19, 150, 0) 86%);
+  }
+
+  .panel__side {
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    left: 14px;
+    width: 58%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+  }
+
+  .panel__name {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    line-height: 1.15;
+  }
+
+  .panel__unit {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #dccbff;
+  }
+
+  .panel__open {
+    display: none;
+  }
+
+  /* --------------------------------------------- kompyuter: tanlash ekrani */
+
+  @media (min-width: 900px) {
+    .select {
+      --h: clamp(340px, 30vw, 470px);
+      display: flex;
+      gap: 8px;
+      height: var(--h);
+      /* Chekkadagi taxtalar ekrandan chiqib turadi — qator uzluksiz ko'rinadi */
+      margin-inline: calc(var(--h) * -0.09);
+      padding-inline: 0;
+      overflow: hidden;
+      overflow: clip;
+      overflow-clip-margin: 6px;
+    }
+
+    .panel {
+      flex: calc(1 + var(--on) * 3.3) 1 0;
+      min-width: 0;
+      height: 100%;
+      --veil: var(--veil-to, 0%);
+      transition:
+        flex-grow 0.5s var(--ease),
+        --veil 0.4s var(--ease);
+    }
+
+    /* Hech kim tegmaganda birinchisi ochiq — ekran nima qilishini ko'rsatadi */
+    .select:not(:hover):not(:focus-within) .panel:first-child,
+    .panel:hover,
+    .select:not(:hover) .panel:focus-within {
+      --on: 1;
+      --veil: 0%;
+    }
+
+    .panel :global(.panel__img) {
+      --zoom: var(--tall);
+      /* Burchak ochgan bo'shliqni yopadigan ortiqcha en (≈ tan 10° · h) */
+      right: auto;
+      left: calc(var(--h) * -0.1);
+      width: calc(100% + var(--h) * 0.2);
+    }
+
+    /* Yopiq taxta binafshaga bo'yaladi, ochig'i o'z rangida */
+    .panel__a::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: #8d62ff;
+      mix-blend-mode: multiply;
+      opacity: calc(0.86 * (1 - var(--on)));
+      transition: opacity var(--dur) var(--ease);
+    }
+
+    /* `--veil`: yopiq taxtada ikonadagi o'yin logotipi yarmidan kesilib qoladi,
+       shuning uchun o'sha joygacha bo'yaladi; ochilganda rasm tozalanadi */
+    .panel__a::after {
+      z-index: 1;
+      background: linear-gradient(
+        0deg,
+        #22084f max(4%, var(--veil)),
+        rgba(34, 8, 79, 0.82) max(26%, var(--veil) + 5%),
+        rgba(34, 8, 79, 0) max(62%, var(--veil) + 24%)
+      );
+    }
+
+    .panel__side {
+      z-index: 2;
+      inset: auto auto 22px 50%;
+      width: auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 0;
+      writing-mode: vertical-rl;
+      transform: translateX(-50%) rotate(180deg);
+      opacity: calc(1 - var(--on));
+      transition: opacity var(--dur-fast) var(--ease);
+      white-space: nowrap;
+    }
+
+    .panel__name {
+      font-size: clamp(0.9375rem, 1.25vw, 1.1875rem);
+    }
+
+    .panel__unit {
+      display: none;
+    }
+
+    .panel__open {
+      position: absolute;
+      z-index: 2;
+      left: 30px;
+      bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      /* Kengligi qotirilgan: taxta ochilayotganda matn qayta o'ralmasin */
+      width: clamp(250px, 24vw, 380px);
+      opacity: var(--on);
+      transition: opacity var(--dur) var(--ease) calc(var(--on) * 160ms);
+    }
+
+    /* Birinchi taxta ekrandan chiqib turadi — matni sahifa ustuniga tushadi */
+    .panel:first-child .panel__open {
+      left: calc(max(var(--gutter), 50vw - var(--maxw) / 2 + var(--gutter)) + var(--h) * 0.175);
+    }
+
+    .panel__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    .panel__facts {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 14px;
+      font-size: var(--t-sm);
+      color: #dccbff;
+    }
+
+    .panel__facts b {
+      font-weight: 700;
+      color: #fff;
+    }
   }
 </style>

@@ -19,15 +19,14 @@ const { locale } = Astro.props;
 const c = t(locale);
 ---
 
-<section class="section">
+<section class="trust">
   <div class="wrap">
-    <div class="trust card">
+    <div class="trust__box on-violet">
       <div class="trust__txt">
-        <p class="eyebrow">{c.trust.eyebrow}</p>
-        <h2 class="trust__title">{c.trust.title}</h2>
+        <h2 class="lean">{c.trust.title}</h2>
         <p class="lede">{c.trust.lede}</p>
         <a class="btn btn--primary trust__cta" href={botLinkFor()} target="_blank" rel="noopener">
-          <Icon name="telegram" size={18} />
+          <Icon name="telegram" size={19} />
           {c.trust.cta}
         </a>
       </div>
@@ -36,7 +35,7 @@ const c = t(locale);
         {
           c.trust.points.map((p) => (
             <li class="trust__item">
-              <Icon name="check-circle" size={19} />
+              <Icon name="check" size={20} />
               <span>{p}</span>
             </li>
           ))
@@ -47,55 +46,52 @@ const c = t(locale);
 </section>
 
 <style>
-  .trust {
+  .trust__box {
     display: grid;
-    gap: clamp(28px, 4vw, 56px);
-    padding: clamp(28px, 4.4vw, 56px);
-    /* Yashil tus — «xavfsiz» signali. Sahifadagi yagona joy, shuning uchun
-       ko'z uni darhol ilg'aydi. */
-    background:
-      radial-gradient(ellipse 70% 90% at 8% 0%, rgba(52, 211, 153, 0.12), transparent 62%),
-      var(--surface);
+    gap: clamp(28px, 4.5vw, 64px);
+    padding: clamp(26px, 4.6vw, 60px);
+    border-radius: var(--r-xl);
   }
 
-  @media (min-width: 900px) {
-    .trust {
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-    }
-  }
-
-  .trust__title {
-    margin-block: var(--sp-3) var(--sp-4);
+  .trust__txt {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--sp-4);
   }
 
   .trust__cta {
-    margin-top: var(--sp-5);
+    margin-top: var(--sp-3);
+    margin-left: 5px;
   }
 
   .trust__list {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    display: grid;
+    align-content: center;
     list-style: none;
   }
 
   .trust__item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-3);
-    padding: 14px 16px;
-    border-radius: var(--r-md);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--line);
-    font-size: var(--t-sm);
-    font-weight: 500;
-    color: var(--text);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding-block: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .trust__item + .trust__item {
+    border-top: 1px solid var(--line);
   }
 
   .trust__item :global(svg) {
-    flex: none;
-    margin-top: 1px;
-    color: var(--mint);
+    margin-top: 2px;
+    color: var(--cyan);
+  }
+
+  @media (min-width: 900px) {
+    .trust__box {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>
